@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrito - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <h1>Mi carrito</h1>
+
+        <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+
+        <p th:if="${#lists.isEmpty(lineas)}">
+            Tu carrito está vacío. <a th:href="@{/tienda}">Ir a la tienda</a>
+        </p>
+
+        <div th:if="${!#lists.isEmpty(lineas)}">
+            <div class="tabla-scroll">
+                <table>
+                    <caption>Productos en el carrito</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Producto</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Cantidad</th>
+                            <th scope="col">Subtotal</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="l : ${lineas}">
+                            <td th:text="${l.producto.nombre}">Producto</td>
+                            <td th:text="'$ ' + ${#numbers.formatDecimal(l.producto.precio, 1, 2)}">$ 0.00</td>
+                            <td th:text="${l.cantidad}">1</td>
+                            <td th:text="'$ ' + ${#numbers.formatDecimal(l.subtotal, 1, 2)}">$ 0.00</td>
+                            <td>
+                                <form th:action="@{/carrito/quitar/{id}(id=${l.producto.idProducto})}" method="post">
+                                    <button type="submit">Quitar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <section class="panel" style="margin-top: 24px;">
+                <p class="precio-grande">Total: <span th:text="'$ ' + ${#numbers.formatDecimal(total, 1, 2)}">$ 0.00</span></p>
+
+                <form class="formulario" th:action="@{/carrito/comprar}" method="post">
+                    <div th:if="${hayEntradas}">
+                        <label for="fechaVisita">Fecha de visita (para tus entradas)</label>
+                        <input type="date" id="fechaVisita" name="fechaVisita" th:min="${hoy}" required>
+                    </div>
+                    <button type="submit">Comprar</button>
+                </form>
+            </section>
+        </div>
+
+        <p><a th:href="@{/tienda}">← Seguir comprando</a></p>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

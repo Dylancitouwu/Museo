@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitácora - Administrador</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-admin :: menu}"></nav>
+
+        <h1>Bitácora del sistema</h1>
+
+        <div class="tabla-scroll">
+            <table>
+                <caption>Registro de eventos (del más nuevo al más antiguo)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha y hora</th>
+                        <th scope="col">ID usuario</th>
+                        <th scope="col">Acción</th>
+                        <th scope="col">IP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${registros}">
+                        <td th:text="${r.fechaHoraTexto}">dd/mm/aaaa hh:mm:ss</td>
+                        <td th:text="${r.idUsuario != null} ? ${r.idUsuario} : '-'">1</td>
+                        <td th:text="${r.accion}">Acción</td>
+                        <td th:text="${r.ip}">0.0.0.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

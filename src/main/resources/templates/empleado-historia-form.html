@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historia - Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-empleado :: menu}"></nav>
+
+        <h1 th:text="${historia.idHistoria == null} ? 'Nuevo registro de historia' : 'Editar registro de historia'">Historia</h1>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <form class="formulario" th:action="@{/empleado/historia/guardar}" method="post">
+            <input type="hidden" name="idHistoria" th:value="${historia.idHistoria}">
+
+            <label for="anio">Año</label><br>
+            <input type="number" id="anio" name="anio" th:value="${historia.anio}">
+            <br><br>
+
+            <label for="titulo">Título</label><br>
+            <input type="text" id="titulo" name="titulo" th:value="${historia.titulo}" required>
+            <br><br>
+
+            <label for="contenido">Contenido</label><br>
+            <textarea id="contenido" name="contenido" rows="6" required th:text="${historia.contenido}"></textarea>
+            <br><br>
+
+            <label for="imagen">Imagen (nombre del archivo, por ejemplo fundacion.jpg)</label><br>
+            <input type="text" id="imagen" name="imagen" th:value="${historia.imagen}">
+            <br><br>
+
+            <button type="submit">Guardar</button>
+            <a th:href="@{/empleado/historia}">Cancelar</a>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Producto - Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-empleado :: menu}"></nav>
+
+        <h1 th:text="${producto.idProducto == null} ? 'Nuevo producto' : 'Editar producto'">Producto</h1>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <form class="formulario" th:action="@{/empleado/productos/guardar}" method="post">
+            <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+
+            <label for="nombre">Nombre</label><br>
+            <input type="text" id="nombre" name="nombre" th:value="${producto.nombre}" required>
+            <br><br>
+
+            <label for="tipo">Tipo</label><br>
+            <select id="tipo" name="tipo" required>
+                <option value="entrada" th:selected="${producto.tipo == 'entrada'}">Entrada</option>
+                <option value="libro" th:selected="${producto.tipo == 'libro'}">Libro</option>
+                <option value="postal" th:selected="${producto.tipo == 'postal'}">Postal</option>
+                <option value="recuerdo" th:selected="${producto.tipo == 'recuerdo'}">Recuerdo</option>
+            </select>
+            <br><br>
+
+            <label for="descripcion">Descripción</label><br>
+            <textarea id="descripcion" name="descripcion" rows="3" th:text="${producto.descripcion}"></textarea>
+            <br><br>
+
+            <label for="precio">Precio ($)</label><br>
+            <input type="number" id="precio" name="precio" step="0.01" min="0" th:value="${producto.precio}" required>
+            <br><br>
+
+            <label for="stock">Stock (unidades disponibles)</label><br>
+            <input type="number" id="stock" name="stock" min="0" th:value="${producto.stock}" required>
+            <br><br>
+
+            <label for="imagen">Imagen (nombre del archivo, por ejemplo taza.jpg)</label><br>
+            <input type="text" id="imagen" name="imagen" th:value="${producto.imagen}">
+            <br><br>
+
+            <button type="submit">Guardar</button>
+            <a th:href="@{/empleado/productos}">Cancelar</a>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

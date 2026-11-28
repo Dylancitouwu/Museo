@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuario - Administrador</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-admin :: menu}"></nav>
+
+        <h1 th:text="${usuario.idUsuario == null} ? 'Nuevo usuario' : 'Editar usuario'">Usuario</h1>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <form class="formulario" th:action="@{/admin/usuarios/guardar}" method="post">
+            <input type="hidden" name="idUsuario" th:value="${usuario.idUsuario}">
+
+            <label for="nombre">Nombre</label><br>
+            <input type="text" id="nombre" name="nombre" th:value="${usuario.nombre}" required>
+            <br><br>
+
+            <label for="correo">Correo</label><br>
+            <input type="email" id="correo" name="correo" th:value="${usuario.correo}" required>
+            <br><br>
+
+            <label for="contrasena">Contraseña (mínimo 8 caracteres; al editar, déjala vacía para no cambiarla)</label><br>
+            <input type="password" id="contrasena" name="contrasena" pattern=".{8,}"
+                   title="Mínimo 8 caracteres" th:required="${usuario.idUsuario == null}">
+            <br><br>
+
+            <label for="rol">Rol</label><br>
+            <select id="rol" name="rol" required>
+                <option value="cliente" th:selected="${usuario.rol == 'cliente'}">Cliente</option>
+                <option value="empleado" th:selected="${usuario.rol == 'empleado'}">Empleado</option>
+                <option value="administrador" th:selected="${usuario.rol == 'administrador'}">Administrador</option>
+            </select>
+            <br><br>
+
+            <button type="submit">Guardar</button>
+            <a th:href="@{/admin/usuarios}">Cancelar</a>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

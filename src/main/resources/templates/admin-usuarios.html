@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios - Administrador</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-admin :: menu}"></nav>
+
+        <h1>Gestionar usuarios</h1>
+        <p><a class="boton" th:href="@{/admin/usuarios/nuevo}">+ Nuevo usuario</a></p>
+
+        <div class="tabla-scroll">
+            <table>
+                <caption>Lista de usuarios</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="u : ${usuarios}">
+                        <td th:text="${u.idUsuario}">1</td>
+                        <td th:text="${u.nombre}">Nombre</td>
+                        <td th:text="${u.correo}">correo@ejemplo.com</td>
+                        <td th:text="${u.rol}">cliente</td>
+                        <td th:text="${u.bloqueado} ? 'Bloqueado' : 'Activo'">Activo</td>
+                        <td>
+                            <a th:href="@{/admin/usuarios/editar/{id}(id=${u.idUsuario})}">Editar</a>
+                            <form th:action="@{/admin/usuarios/bloquear/{id}(id=${u.idUsuario})}" method="post" style="display: inline;">
+                                <button type="submit" th:text="${u.bloqueado} ? 'Desbloquear' : 'Bloquear'">Bloquear</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>
