@@ -9,16 +9,71 @@
 <body>
     <header th:replace="~{fragments/cabecera :: cabecera}"></header>
 
-    <main>
-        <h1>Historia del museo</h1>
+    <!-- Cabecera editorial de Historia -->
+    <section class="encabezado-pagina encabezado-historia">
+        <div class="encabezado-interior">
+            <span class="insignia-portada">Crónica del museo · 1824 – Presente</span>
+            <h1>Dos siglos de arte vivo en el corazón de Londres</h1>
+            <p>Mientras los grandes museos de Europa nacían encerrados en palacios reales, The National Gallery nació de una apuesta audaz: abrir una colección pública en pleno centro de Londres donde cualquier persona pudiera entrar sin pagar un penique.</p>
+        </div>
+    </section>
 
-        <article th:each="h : ${historias}">
-            <h2><span th:text="${h.anio}">1824</span> – <span th:text="${h.titulo}">Título</span></h2>
-            <p th:text="${h.contenido}">Contenido</p>
-            <img th:if="${h.imagen != null}" th:src="@{'/img/' + ${h.imagen}}" th:alt="${h.titulo}" width="400" onerror="this.remove()">
-        </article>
+    <main>
+        <!-- Relatos breves / Sabías que -->
+        <section class="curiosidades-grid" aria-label="Anécdotas históricas">
+            <div class="curiosidad-card">
+                <span class="curiosidad-icono">🏛️ Punto de encuentro</span>
+                <h3>¿Por qué en Trafalgar Square?</h3>
+                <p>En la década de 1830 se eligió Trafalgar Square porque quedaba a medio camino entre los barrios ricos del oeste (Mayfair) y los barrios obreros del este: ricos a caballo y trabajadores a pie cruzaban la misma puerta.</p>
+            </div>
+            <div class="curiosidad-card">
+                <span class="curiosidad-icono">⛰️ El refugio secreto</span>
+                <h3>Un puente rebajado por el arte</h3>
+                <p>En 1940, cuando evacuaron los cuadros hacia la mina de Manod en Gales para protegerlos de los bombardeos, obreros tuvieron que excavar el suelo bajo un puente de piedra para que cupieran los enormes lienzos de Van Dyck.</p>
+            </div>
+            <div class="curiosidad-card">
+                <span class="curiosidad-icono">🎹 Música entre muros vacíos</span>
+                <h3>Los conciertos de Myra Hess</h3>
+                <p>Con los marcos descolgados durante la guerra, la pianista Dame Myra Hess organizó recitales diarios a la hora del almuerzo. Más de 800 000 londinenses acudieron a escuchar música clásica mientras sonaban las sirenas.</p>
+            </div>
+        </section>
+
+        <div class="cabecera-seccion" style="margin-top: 16px;">
+            <span class="subtitulo-dorado">Paso a paso por el tiempo</span>
+            <h2 class="titulo-seccion">Línea de tiempo histórica</h2>
+            <p class="intro-seccion">Desde los 38 cuadros iniciales en Pall Mall hasta las más de 2 300 pinturas que hoy iluminan sus galerías.</p>
+        </div>
+
+        <!-- Línea de tiempo ilustrada alimentada desde PostgreSQL -->
+        <div class="linea-tiempo" th:if="${!#lists.isEmpty(historias)}">
+            <article class="hito-historia" th:each="h : ${historias}">
+                <div class="hito-anio" th:text="${h.anio}">1824</div>
+                <div class="hito-contenido" th:classappend="${h.imagen == null} ? 'sin-imagen' : ''">
+                    <div class="hito-imagen" th:if="${h.imagen != null and !#strings.isEmpty(h.imagen)}">
+                        <img th:src="@{'/img/' + ${h.imagen}}" th:alt="${h.titulo}" onerror="this.parentElement.remove()">
+                    </div>
+                    <div class="hito-texto">
+                        <span class="hito-etiqueta" th:text="'Año ' + ${h.anio}">Año 1824</span>
+                        <h2 th:text="${h.titulo}">Título del hito</h2>
+                        <p th:text="${h.contenido}">Contenido histórico</p>
+                    </div>
+                </div>
+            </article>
+        </div>
 
         <p th:if="${#lists.isEmpty(historias)}">Todavía no hay contenido de historia.</p>
+
+        <!-- Cierre vivo invitando a recorrer las obras -->
+        <section class="cta-final">
+            <div>
+                <h2>Las pinturas de esta historia te esperan en las salas</h2>
+                <p>Contempla de cerca los lienzos que protagonizaron estos dos siglos: desde Holbein y Velázquez hasta Turner y Van Gogh.</p>
+            </div>
+            <div class="botones">
+                <a class="boton boton-dorado" th:href="@{/obras}">Explorar las obras</a>
+                <a class="boton boton-claro" th:href="@{/tienda}">Visitar la tienda</a>
+            </div>
+        </section>
     </main>
 
     <footer th:replace="~{fragments/cabecera :: pie}"></footer>

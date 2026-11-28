@@ -3,62 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The National Gallery</title>
+    <title>The National Gallery — Londres</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
     <header th:replace="~{fragments/cabecera :: cabecera}"></header>
 
-    <!-- Portada: si no existe la imagen portada.jpg se ve un fondo de color -->
+    <!-- Portada principal con la fachada soleada de Trafalgar Square -->
     <section class="portada">
-        <h1>Bienvenido a The National Gallery</h1>
-        <p>Descubre la historia del museo, su colección de obras y la tienda oficial.</p>
-        <div class="botones">
-            <a class="boton" th:href="@{/obras}">Explorar las obras</a>
-            <a class="boton boton-claro" th:href="@{/tienda}">Visitar la tienda</a>
+        <div class="portada-contenido">
+            <span class="insignia-portada">Londres · Trafalgar Square · Desde 1824</span>
+            <h1>Donde dos siglos de arte cobran vida</h1>
+            <p>Desde los girasoles encendidos de Van Gogh hasta los enigmas del Renacimiento: explora el museo que nació para que la belleza pertenezca a todas las personas.</p>
+            <div class="botones">
+                <a class="boton boton-dorado" th:href="@{/obras}">Explorar las obras</a>
+                <a class="boton boton-claro" th:href="@{/historia}">Descubrir su historia</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franja de cifras emblemáticas del museo -->
+    <section class="franja-datos" aria-label="Datos emblemáticos del museo">
+        <div class="dato-museo">
+            <strong>1824</strong>
+            <span>Fundación ciudadana</span>
+            <small>Nacido en una casa de Pall Mall</small>
+        </div>
+        <div class="dato-museo">
+            <strong>2 300+</strong>
+            <span>Pinturas maestras</span>
+            <small>De los siglos XIII al XX</small>
+        </div>
+        <div class="dato-museo">
+            <strong>1 698</strong>
+            <span>Conciertos en guerra</span>
+            <small>Música viva durante el Blitz</small>
+        </div>
+        <div class="dato-museo">
+            <strong>Entrada libre</strong>
+            <span>Abierto a todos</span>
+            <small>Todos los días en Trafalgar Square</small>
         </div>
     </section>
 
     <main>
-        <h2 class="titulo-seccion">Descubre el museo</h2>
+        <!-- Obras maestras destacadas dinámicas -->
+        <section class="seccion-bloque" th:if="${obrasDestacadas != null and !#lists.isEmpty(obrasDestacadas)}">
+            <div class="cabecera-seccion">
+                <span class="subtitulo-dorado">Colección permanente</span>
+                <h2 class="titulo-seccion">Obras maestras imperdibles</h2>
+                <p class="intro-seccion">Cada sala guarda una historia distinta: amistades apasionadas, barcos legendarios y secretos ocultos a simple vista.</p>
+            </div>
 
-        <div class="tarjetas">
-            <div class="tarjeta">
-                <div class="imagen-caja">
-                    <span class="imagen-texto" aria-hidden="true">Historia</span>
-                    <img th:src="@{/img/edificio.jpg}" alt="" onerror="this.remove()">
-                </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Historia</h2>
-                    <p>Conoce cómo nació el museo y cómo ha crecido con el tiempo.</p>
-                    <a class="boton" th:href="@{/historia}">Ver más</a>
+            <div class="tarjetas tarjetas-grandes">
+                <div class="tarjeta" th:each="o : ${obrasDestacadas}">
+                    <div class="imagen-caja">
+                        <span class="etiqueta-flotante" th:if="${o.sala != null}" th:text="${o.sala}">Sala 1</span>
+                        <span class="imagen-texto" aria-hidden="true" th:text="${o.titulo}">Obra</span>
+                        <img th:if="${o.imagen != null}" th:src="@{'/img/' + ${o.imagen}}" th:alt="${o.titulo}" onerror="this.remove()">
+                    </div>
+                    <div class="tarjeta-cuerpo">
+                        <p class="tarjeta-meta"><span th:text="${o.artista}">Artista</span> · <span th:text="${o.anio}">1888</span></p>
+                        <h3 th:text="${o.titulo}">Título de la obra</h3>
+                        <p class="texto-resumen" th:text="${o.descripcion}">Descripción</p>
+                        <a class="boton" th:href="@{/obras/{id}(id=${o.idObra})}">Mirar obra de cerca</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="tarjeta">
-                <div class="imagen-caja">
-                    <span class="imagen-texto" aria-hidden="true">Obras</span>
-                    <img th:src="@{/img/girasoles.jpg}" alt="" onerror="this.remove()">
+            <div class="centro-accion">
+                <a class="boton boton-contorno" th:href="@{/obras}">Ver toda la colección de pinturas →</a>
+            </div>
+        </section>
+
+        <!-- Bloque narrativo de Historia viva -->
+        <section class="bloque-historia-inicio">
+            <div class="historia-inicio-texto">
+                <span class="subtitulo-dorado">Crónica de dos siglos</span>
+                <h2>Un museo que sobrevivió a bombas, protestas y revoluciones artísticas</h2>
+                <p>
+                    ¿Sabías que The National Gallery no nació de la colección de ningún rey, sino en la sala de estar de una casa londinense con apenas 38 cuadros?
+                    ¿O que durante la Segunda Guerra Mundial todas sus pinturas viajaron en secreto a las entrañas de una montaña de pizarra en Gales mientras sonaba piano en vivo bajo los bombardeos?
+                </p>
+                <ul class="lista-destacados">
+                    <li><strong>1824:</strong> Apertura en el n.º 100 de Pall Mall para ricos y obreros por igual.</li>
+                    <li><strong>1924:</strong> Llegada de <em>Los girasoles</em> de Van Gogh en el centenario del museo.</li>
+                    <li><strong>1940:</strong> Operación Manod en cavernas subterráneas y «el cuadro del mes».</li>
+                    <li><strong>2024:</strong> Bicentenario NG200 frente a las fuentes de Trafalgar Square.</li>
+                </ul>
+                <a class="boton boton-dorado" th:href="@{/historia}">Sumergirse en la historia completa</a>
+            </div>
+            <div class="historia-inicio-galeria">
+                <div class="marco-historia principal">
+                    <img th:src="@{/img/edificio.jpg}" alt="Fachada iluminada de The National Gallery en Trafalgar Square">
+                    <span>Sede de Trafalgar Square (desde 1838)</span>
                 </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Obras</h2>
-                    <p>Explora la colección de pinturas y busca por artista o título.</p>
-                    <a class="boton" th:href="@{/obras}">Ver más</a>
+                <div class="marco-historia secundario">
+                    <img th:src="@{/img/fundacion.jpg}" alt="Retrato de John Julius Angerstein">
+                    <span>John Julius Angerstein, colección fundacional (1824)</span>
                 </div>
+            </div>
+        </section>
+
+        <!-- Descubre y planifica tu visita -->
+        <section class="seccion-bloque">
+            <div class="cabecera-seccion">
+                <span class="subtitulo-dorado">Tu recorrido</span>
+                <h2 class="titulo-seccion">Planifica tu visita y lleva el arte contigo</h2>
             </div>
 
-            <div class="tarjeta">
-                <div class="imagen-caja">
-                    <span class="imagen-texto" aria-hidden="true">Tienda</span>
-                    <img th:src="@{/img/taza.jpg}" alt="" onerror="this.remove()">
+            <div class="tarjetas">
+                <div class="tarjeta">
+                    <div class="imagen-caja">
+                        <span class="etiqueta-flotante">Crónica</span>
+                        <span class="imagen-texto" aria-hidden="true">Historia</span>
+                        <img th:src="@{/img/carro_heno.jpg}" alt="" onerror="this.remove()">
+                    </div>
+                    <div class="tarjeta-cuerpo">
+                        <h3>Línea de tiempo ilustrada</h3>
+                        <p>Recorre etapa por etapa las anécdotas, restauraciones y ampliaciones que dieron forma a la galería desde 1824.</p>
+                        <a class="boton" th:href="@{/historia}">Leer la crónica</a>
+                    </div>
                 </div>
-                <div class="tarjeta-cuerpo">
-                    <h2>Tienda</h2>
-                    <p>Entradas, libros, postales y recuerdos del museo.</p>
-                    <a class="boton" th:href="@{/tienda}">Ver más</a>
+
+                <div class="tarjeta">
+                    <div class="imagen-caja">
+                        <span class="etiqueta-flotante">Salas</span>
+                        <span class="imagen-texto" aria-hidden="true">Obras</span>
+                        <img th:src="@{/img/embajadores.jpg}" alt="" onerror="this.remove()">
+                    </div>
+                    <div class="tarjeta-cuerpo">
+                        <h3>Buscador de obras y artistas</h3>
+                        <p>Filtra por pintor o título y descubre los detalles detrás de Velázquez, Turner, Constable, Holbein y Seurat.</p>
+                        <a class="boton" th:href="@{/obras}">Explorar salas</a>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="imagen-caja">
+                        <span class="etiqueta-flotante">Tienda oficial</span>
+                        <span class="imagen-texto" aria-hidden="true">Tienda</span>
+                        <img th:src="@{/img/taza.jpg}" alt="" onerror="this.remove()">
+                    </div>
+                    <div class="tarjeta-cuerpo">
+                        <h3>Entradas, libros y recuerdos</h3>
+                        <p>Reserva pases para exposiciones especiales, guías ilustradas a color, postales artísticas y ediciones del museo.</p>
+                        <a class="boton" th:href="@{/tienda}">Visitar la tienda</a>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <footer th:replace="~{fragments/cabecera :: pie}"></footer>

@@ -9,26 +9,33 @@
 <body>
     <header th:replace="~{fragments/cabecera :: cabecera}"></header>
 
+    <section class="encabezado-pagina encabezado-tienda">
+        <div class="encabezado-interior">
+            <span class="insignia-portada">Tienda oficial y taquilla</span>
+            <h1>Entradas, ediciones y recuerdos</h1>
+            <p>Adquiere pases para exposiciones temporales, libros ilustrados y objetos inspirados en las obras maestras del museo. Cada compra apoya la conservación gratuita de la colección.</p>
+        </div>
+    </section>
+
     <main>
-        <h1>Tienda del museo</h1>
-
-        <p>
-            <a class="boton" th:href="@{/tienda}">Todos</a>
-            <a class="boton" th:href="@{/tienda(tipo='entrada')}">Entradas</a>
-            <a class="boton" th:href="@{/tienda(tipo='libro')}">Libros</a>
-            <a class="boton" th:href="@{/tienda(tipo='postal')}">Postales</a>
-            <a class="boton" th:href="@{/tienda(tipo='recuerdo')}">Recuerdos</a>
+        <p class="barra-filtros">
+            <a class="boton" th:classappend="${tipo == null or tipo == ''} ? 'activo' : ''" th:href="@{/tienda}">Todos</a>
+            <a class="boton" th:classappend="${tipo == 'entrada'} ? 'activo' : ''" th:href="@{/tienda(tipo='entrada')}">Entradas</a>
+            <a class="boton" th:classappend="${tipo == 'libro'} ? 'activo' : ''" th:href="@{/tienda(tipo='libro')}">Libros</a>
+            <a class="boton" th:classappend="${tipo == 'postal'} ? 'activo' : ''" th:href="@{/tienda(tipo='postal')}">Postales</a>
+            <a class="boton" th:classappend="${tipo == 'recuerdo'} ? 'activo' : ''" th:href="@{/tienda(tipo='recuerdo')}">Recuerdos</a>
         </p>
-        <br>
 
-        <div class="tarjetas">
+        <div class="tarjetas tarjetas-grandes">
             <div class="tarjeta" th:each="p : ${productos}">
                 <div class="imagen-caja">
+                    <span class="etiqueta-flotante etiqueta-tipo" th:text="${p.tipo}">tipo</span>
                     <span class="imagen-texto" aria-hidden="true" th:text="${p.nombre}">Producto</span>
                     <img th:if="${p.imagen != null}" th:src="@{'/img/' + ${p.imagen}}" th:alt="${p.nombre}" onerror="this.remove()">
                 </div>
                 <div class="tarjeta-cuerpo">
                     <h2 th:text="${p.nombre}">Nombre del producto</h2>
+                    <p class="texto-resumen" th:if="${p.descripcion != null}" th:text="${p.descripcion}">Descripción</p>
                     <p class="precio" th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$ 0.00</p>
                     <a class="boton" th:href="@{/tienda/{id}(id=${p.idProducto})}">Ver detalle</a>
                 </div>
