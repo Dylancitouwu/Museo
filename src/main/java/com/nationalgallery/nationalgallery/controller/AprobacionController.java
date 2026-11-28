@@ -88,7 +88,8 @@ public class AprobacionController {
 			for (DetalleCompra d : detalleCompraRepository.findByIdCompra(c.getIdCompra())) {
 				Producto p = productoRepository.findById(d.getIdProducto()).orElse(null);
 				String nombreProducto = (p == null) ? "Producto" : p.getNombre();
-				v.getLineas().add(d.getCantidad() + " x " + nombreProducto);
+				java.math.BigDecimal sub = d.getPrecioUnitario().multiply(java.math.BigDecimal.valueOf(d.getCantidad()));
+				v.getLineas().add(d.getCantidad() + " × " + nombreProducto + " ($ " + String.format(java.util.Locale.US, "%.2f", sub) + ")");
 			}
 			lista.add(v);
 		}

@@ -14,6 +14,7 @@
 
         <div class="detalle">
             <div class="imagen-caja">
+                <span class="etiqueta-flotante etiqueta-tipo" th:text="${producto.tipo}">tipo</span>
                 <span class="imagen-texto" aria-hidden="true" th:text="${producto.nombre}">Producto</span>
                 <img th:if="${producto.imagen != null}" th:src="@{'/img/' + ${producto.imagen}}" th:alt="${producto.nombre}" onerror="this.remove()">
             </div>
@@ -22,28 +23,26 @@
                 <h1 th:text="${producto.nombre}">Nombre del producto</h1>
                 <p class="precio-grande" th:text="'$ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">$ 0.00</p>
                 <p th:text="${producto.descripcion}">Descripción</p>
-                <p><strong>Disponibles:</strong> <span th:text="${producto.stock}">0</span></p>
+                <p><strong>Disponibles en stock:</strong> <span th:text="${producto.stock}">0</span></p>
 
                 <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
 
-                <!-- Si es cliente: puede agregar al carrito -->
-                <div th:if="${session.rol == 'cliente'}">
-                    <form th:if="${producto.stock > 0}" th:action="@{/carrito/agregar}" method="post">
+                <!-- Visitantes y clientes pueden agregar al carrito -->
+                <div th:if="${session.rol == null or session.rol == 'cliente'}">
+                    <form th:if="${producto.stock > 0}" th:action="@{/carrito/agregar}" method="post" class="form-detalle-compra">
                         <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
-                        <label for="cantidad">Cantidad</label>
-                        <input type="number" id="cantidad" name="cantidad" value="1" min="1" th:max="${producto.stock}" required>
-                        <button type="submit">Agregar al carrito</button>
+                        <label for="cantidad">Cantidad:</label>
+                        <input type="number" id="cantidad" name="cantidad" value="1" min="1" th:max="${producto.stock}" required style="width: 90px;">
+                        <button type="submit">+ Agregar al carrito</button>
+                        <a class="boton boton-contorno" th:href="@{/carrito}">Ver mi carrito (<span th:text="${cantidadCarrito}">0</span>)</a>
                     </form>
-                    <p th:if="${producto.stock <= 0}">Producto agotado.</p>
+                    <p th:if="${producto.stock <= 0}" class="error">Producto agotado temporalmente.</p>
                 </div>
 
-                <!-- Si no ha iniciado sesión -->
-                <p th:if="${session.rol == null}">
-                    Para comprar necesitas <a th:href="@{/login}">iniciar sesión</a> o <a th:href="@{/registro}">registrarte</a> como cliente.
-                </p>
-
                 <!-- Si es empleado o administrador -->
-                <p th:if="${session.rol != null and session.rol != 'cliente'}">Solo los clientes pueden comprar.</p>
+                <div th:if="${session.rol != null and session.rol != 'cliente'}" class="panel" style="margin-top: 16px;">
+                    <p style="margin: 0;">Tienes sesión abierta como <strong th:text="${session.rol}">personal</strong>. Para realizar compras ingresa con una cuenta de cliente.</p>
+                </div>
             </div>
         </div>
     </main>

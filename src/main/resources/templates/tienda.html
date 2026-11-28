@@ -13,18 +13,30 @@
         <div class="encabezado-interior">
             <span class="insignia-portada">Tienda oficial y taquilla</span>
             <h1>Entradas, ediciones y recuerdos</h1>
-            <p>Adquiere pases para exposiciones temporales, libros ilustrados y objetos inspirados en las obras maestras del museo. Cada compra apoya la conservación gratuita de la colección.</p>
+            <p>Agrega los artículos que desees a tu lista del carrito y envíalos a aprobación cuando termines tu selección.</p>
         </div>
     </section>
 
     <main>
-        <p class="barra-filtros">
-            <a class="boton" th:classappend="${tipo == null or tipo == ''} ? 'activo' : ''" th:href="@{/tienda}">Todos</a>
-            <a class="boton" th:classappend="${tipo == 'entrada'} ? 'activo' : ''" th:href="@{/tienda(tipo='entrada')}">Entradas</a>
-            <a class="boton" th:classappend="${tipo == 'libro'} ? 'activo' : ''" th:href="@{/tienda(tipo='libro')}">Libros</a>
-            <a class="boton" th:classappend="${tipo == 'postal'} ? 'activo' : ''" th:href="@{/tienda(tipo='postal')}">Postales</a>
-            <a class="boton" th:classappend="${tipo == 'recuerdo'} ? 'activo' : ''" th:href="@{/tienda(tipo='recuerdo')}">Recuerdos</a>
-        </p>
+        <div th:if="${exito}" class="exito aviso-carrito" role="status">
+            <span th:text="${exito}">Producto agregado.</span>
+            <a class="boton" th:href="@{/carrito}">Ver mi carrito (<span th:text="${cantidadCarrito}">0</span>) →</a>
+        </div>
+        <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+
+        <div class="cabecera-tienda-acciones">
+            <p class="barra-filtros" style="margin: 0;">
+                <a class="boton" th:classappend="${tipo == null or tipo == ''} ? 'activo' : ''" th:href="@{/tienda}">Todos</a>
+                <a class="boton" th:classappend="${tipo == 'entrada'} ? 'activo' : ''" th:href="@{/tienda(tipo='entrada')}">Entradas</a>
+                <a class="boton" th:classappend="${tipo == 'libro'} ? 'activo' : ''" th:href="@{/tienda(tipo='libro')}">Libros</a>
+                <a class="boton" th:classappend="${tipo == 'postal'} ? 'activo' : ''" th:href="@{/tienda(tipo='postal')}">Postales</a>
+                <a class="boton" th:classappend="${tipo == 'recuerdo'} ? 'activo' : ''" th:href="@{/tienda(tipo='recuerdo')}">Recuerdos</a>
+            </p>
+
+            <a class="boton boton-dorado" th:href="@{/carrito}">
+                🛒 Ver lista del carrito (<span th:text="${cantidadCarrito != null ? cantidadCarrito : 0}">0</span>)
+            </a>
+        </div>
 
         <div class="tarjetas tarjetas-grandes">
             <div class="tarjeta" th:each="p : ${productos}">
@@ -36,8 +48,22 @@
                 <div class="tarjeta-cuerpo">
                     <h2 th:text="${p.nombre}">Nombre del producto</h2>
                     <p class="texto-resumen" th:if="${p.descripcion != null}" th:text="${p.descripcion}">Descripción</p>
-                    <p class="precio" th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$ 0.00</p>
-                    <a class="boton" th:href="@{/tienda/{id}(id=${p.idProducto})}">Ver detalle</a>
+                    <div class="fila-precio-stock">
+                        <span class="precio" th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$ 0.00</span>
+                        <small class="tarjeta-meta" th:text="'Stock: ' + ${p.stock}">Stock: 10</small>
+                    </div>
+
+                    <div class="acciones-tarjeta-tienda">
+                        <form th:if="${p.stock > 0}" th:action="@{/carrito/agregar}" method="post" style="display: contents;">
+                            <input type="hidden" name="idProducto" th:value="${p.idProducto}">
+                            <input type="hidden" name="cantidad" value="1">
+                            <input type="hidden" name="origen" value="tienda">
+                            <input type="hidden" name="tipoActual" th:value="${tipo}">
+                            <button type="submit" class="boton">+ Agregar al carrito</button>
+                        </form>
+                        <span th:if="${p.stock <= 0}" class="estado-badge rechazada">Agotado</span>
+                        <a class="boton boton-contorno" th:href="@{/tienda/{id}(id=${p.idProducto})}">Detalle</a>
+                    </div>
                 </div>
             </div>
         </div>
