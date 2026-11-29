@@ -56,8 +56,14 @@ La conexión se configura en `src/main/resources/application.properties`.
 ## Ejecución
 
 ```bash
-# Desarrollo
+# Desarrollo (con PostgreSQL)
 ./mvnw spring-boot:run
+
+# Desarrollo sin instalar PostgreSQL (perfil H2 en memoria)
+# Windows (PowerShell):
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=h2"
+# Linux / macOS / Git Bash:
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 
 # Pruebas
 ./mvnw test

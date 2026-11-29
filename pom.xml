@@ -47,6 +47,12 @@
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<!-- Base de datos embebida H2 (opcional, solo para ejecutar localmente con el perfil "h2") -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
 		<!-- Cifrar las contraseñas (BCrypt) -->
 		<dependency>
 			<groupId>org.springframework.security</groupId>
