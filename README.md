@@ -95,7 +95,7 @@ src/main/resources/
 
 ## Bocetos
 
-Bocetos (wireframes) de las pantallas del sistema, con la misma paleta del sitio (negro, crema, granate y dorado).
+Bocetos (wireframes) en blanco y negro de todas las pantallas del sistema, alineados con el diseño implementado.
 
 ### Inicio
 
@@ -141,7 +141,7 @@ Bocetos (wireframes) de las pantallas del sistema, con la misma paleta del sitio
 
 ![Boceto: Administrador: Aprobar registros](docs/bocetos/11-admin-aprobaciones.png)
 
-Archivos editables en [draw.io](https://app.diagrams.net/): [versión con estilo](docs/bocetos/Bocetos_National_Gallery_estilizado.drawio) · [versión original](docs/bocetos/Bocetos_National_Gallery.drawio).
+Archivo editable en [draw.io](https://app.diagrams.net/): [`Bocetos_National_Gallery.drawio`](docs/bocetos/Bocetos_National_Gallery.drawio).
 
 ## Autores
 
