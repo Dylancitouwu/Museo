@@ -4,7 +4,7 @@
 
     <!-- Cabecera que se repite en todas las páginas -->
     <header th:fragment="cabecera">
-        <h2>The National Gallery</h2>
+        <h2><a th:href="@{/}" class="enlace-logo">The National Gallery</a></h2>
         <nav>
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/historia}">Historia</a>
@@ -31,7 +31,11 @@
 
     <!-- Pie de página que se repite en todas las páginas -->
     <footer th:fragment="pie">
-        <p>© The National Gallery – Londres (proyecto académico)</p>
+        <div class="pie-contenido">
+            <strong>The National Gallery · Trafalgar Square, Londres</strong>
+            <p>Abierto todos los días de 10:00 a 18:00 (viernes hasta las 21:00) · Entrada libre a la colección permanente</p>
+            <small>© The National Gallery – Proyecto académico de Dylan Aguilar y Andrés Chiluisa</small>
+        </div>
     </footer>
 
 </body>
