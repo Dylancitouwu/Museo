@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Obra - Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-empleado :: menu}"></nav>
+
+        <h1 th:text="${obra.idObra == null} ? 'Nueva obra' : 'Editar obra'">Obra</h1>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <form class="formulario" th:action="@{/empleado/obras/guardar}" method="post">
+            <input type="hidden" name="idObra" th:value="${obra.idObra}">
+
+            <label for="titulo">Título</label><br>
+            <input type="text" id="titulo" name="titulo" th:value="${obra.titulo}" required>
+            <br><br>
+
+            <label for="artista">Artista</label><br>
+            <input type="text" id="artista" name="artista" th:value="${obra.artista}" required>
+            <br><br>
+
+            <label for="anio">Año</label><br>
+            <input type="number" id="anio" name="anio" th:value="${obra.anio}">
+            <br><br>
+
+            <label for="sala">Sala</label><br>
+            <input type="text" id="sala" name="sala" th:value="${obra.sala}">
+            <br><br>
+
+            <label for="descripcion">Descripción</label><br>
+            <textarea id="descripcion" name="descripcion" rows="4" th:text="${obra.descripcion}"></textarea>
+            <br><br>
+
+            <label for="imagen">Imagen (nombre del archivo, por ejemplo girasoles.jpg)</label><br>
+            <input type="text" id="imagen" name="imagen" th:value="${obra.imagen}">
+            <br><br>
+
+            <button type="submit">Guardar</button>
+            <a th:href="@{/empleado/obras}">Cancelar</a>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

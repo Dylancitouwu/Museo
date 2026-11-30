@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${obra.titulo} + ' - The National Gallery'">Obra</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <p><a th:href="@{/obras}">← Volver a las obras</a></p>
+
+        <div class="detalle">
+            <div class="imagen-caja">
+                <span class="imagen-texto" aria-hidden="true" th:text="${obra.titulo}">Título</span>
+                <img th:if="${obra.imagen != null}" th:src="@{'/img/' + ${obra.imagen}}" th:alt="${obra.titulo}" onerror="this.remove()">
+            </div>
+
+            <div class="detalle-info">
+                <h1 th:text="${obra.titulo}">Título de la obra</h1>
+                <p><strong>Artista:</strong> <span th:text="${obra.artista}">Artista</span></p>
+                <p><strong>Año:</strong> <span th:text="${obra.anio}">0000</span></p>
+                <p><strong>Sala:</strong> <span th:text="${obra.sala}">Sala 1</span></p>
+                <p th:text="${obra.descripcion}">Descripción</p>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

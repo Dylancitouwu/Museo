@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <h1>Tienda del museo</h1>
+
+        <p>
+            <a class="boton" th:href="@{/tienda}">Todos</a>
+            <a class="boton" th:href="@{/tienda(tipo='entrada')}">Entradas</a>
+            <a class="boton" th:href="@{/tienda(tipo='libro')}">Libros</a>
+            <a class="boton" th:href="@{/tienda(tipo='postal')}">Postales</a>
+            <a class="boton" th:href="@{/tienda(tipo='recuerdo')}">Recuerdos</a>
+        </p>
+        <br>
+
+        <div class="tarjetas">
+            <div class="tarjeta" th:each="p : ${productos}">
+                <div class="imagen-caja">
+                    <span class="imagen-texto" aria-hidden="true" th:text="${p.nombre}">Producto</span>
+                    <img th:if="${p.imagen != null}" th:src="@{'/img/' + ${p.imagen}}" th:alt="${p.nombre}" onerror="this.remove()">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h2 th:text="${p.nombre}">Nombre del producto</h2>
+                    <p class="precio" th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$ 0.00</p>
+                    <a class="boton" th:href="@{/tienda/{id}(id=${p.idProducto})}">Ver detalle</a>
+                </div>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(productos)}">No hay productos en esta categoría.</p>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historia - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <h1>Historia del museo</h1>
+
+        <article th:each="h : ${historias}">
+            <h2><span th:text="${h.anio}">1824</span> – <span th:text="${h.titulo}">Título</span></h2>
+            <p th:text="${h.contenido}">Contenido</p>
+            <img th:if="${h.imagen != null}" th:src="@{'/img/' + ${h.imagen}}" th:alt="${h.titulo}" width="400" onerror="this.remove()">
+        </article>
+
+        <p th:if="${#lists.isEmpty(historias)}">Todavía no hay contenido de historia.</p>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

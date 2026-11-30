@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Menú del panel del Administrador (se repite en sus pantallas) -->
+    <nav class="menu-panel" th:fragment="menu">
+        <strong>Panel Administrador:</strong>
+        <a th:href="@{/admin/usuarios}">Usuarios</a>
+        <a th:href="@{/admin/bitacora}">Bitácora</a>
+        <a th:href="@{/admin/aprobaciones}">Aprobar registros</a>
+    </nav>
+
+</body>
+</html>

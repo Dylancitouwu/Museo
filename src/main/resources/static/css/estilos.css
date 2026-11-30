@@ -1,0 +1,917 @@
+/* =====================================================
+   The National Gallery - estilos del sitio
+   Colores: negro, crema, granate y dorado
+   ===================================================== */
+
+:root {
+    --negro: #1c1917;
+    --carbon: #2b2623;
+    --crema: #f7f3ec;
+    --texto: #2a2623;
+    --gris: #5f5750;
+    --granate: #7a1f2b;
+    --granate-oscuro: #5e1621;
+    --dorado: #b8975a;
+    --dorado-claro: #e0c58a;
+    --borde: #d8cfc0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: var(--crema);
+    line-height: 1.55;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--negro);
+    line-height: 1.25;
+}
+
+h1 { font-size: 2rem; margin: 0.3em 0 0.6em; }
+h2 { font-size: 1.4rem; }
+
+a { color: var(--granate); }
+a:hover { color: var(--granate-oscuro); }
+
+img { max-width: 100%; height: auto; }
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+    background: var(--negro);
+    border-bottom: 4px solid var(--dorado);
+}
+
+.cabecera-interior {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+.logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.logo:hover { color: var(--dorado-claro); }
+
+.cabecera nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+}
+
+.cabecera nav span { display: contents; }
+
+.cabecera nav a {
+    color: #f0e6d2;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+.cabecera nav a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.saludo {
+    color: var(--dorado-claro);
+    padding: 8px 10px;
+}
+
+.cabecera a:focus-visible {
+    outline-color: var(--dorado-claro);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    background: var(--negro);
+    color: #d9cfbf;
+    text-align: center;
+    padding: 22px 20px;
+    margin-top: 40px;
+    border-top: 4px solid var(--dorado);
+}
+
+.pie p { margin: 0; }
+
+/* ---------- Portada (inicio) ---------- */
+.portada {
+    background:
+        linear-gradient(rgba(20, 14, 12, 0.6), rgba(20, 14, 12, 0.75)),
+        url("../img/portada.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #2b2220, #7a1f2b);
+    color: #ffffff;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.portada h1 {
+    color: #ffffff;
+    font-size: 2.6rem;
+    margin: 0 0 0.3em;
+}
+
+.portada p {
+    max-width: 640px;
+    margin: 0 auto 1.6em;
+    font-size: 1.15rem;
+    color: #f3e9d8;
+}
+
+.portada .botones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin: 10px 0 24px;
+}
+
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 3px;
+    background: var(--dorado);
+    margin: 10px auto 0;
+}
+
+/* ---------- Botones ---------- */
+.boton,
+button {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    background: var(--granate);
+    color: #ffffff;
+    border: 2px solid var(--granate);
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover,
+button:hover {
+    background: var(--granate-oscuro);
+    border-color: var(--granate-oscuro);
+    color: #ffffff;
+}
+
+.boton-claro {
+    background: #ffffff;
+    color: var(--negro);
+    border-color: #ffffff;
+}
+
+.boton-claro:hover {
+    background: #efe7d8;
+    border-color: #efe7d8;
+    color: var(--negro);
+}
+
+/* Botones pequeños dentro de las tablas */
+td button {
+    padding: 3px 10px;
+    background: #ffffff;
+    color: var(--granate);
+    font-size: 0.9rem;
+}
+
+td button:hover {
+    background: #f6e9eb;
+    color: var(--granate-oscuro);
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.tarjeta {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.tarjeta-cuerpo {
+    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+}
+
+.tarjeta-cuerpo h2 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.tarjeta-cuerpo p {
+    margin: 0;
+}
+
+.tarjeta-cuerpo .boton {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.tarjeta-meta { color: var(--gris); }
+.precio { font-weight: bold; color: var(--granate); font-size: 1.1rem; }
+
+/* Caja de imagen: si la foto no existe se ve un fondo elegante con el título */
+.imagen-caja {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #4a3b36, #7a1f2b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.imagen-texto {
+    color: #f3e6cf;
+    font-family: Georgia, serif;
+    padding: 10px;
+    text-align: center;
+}
+
+.imagen-caja img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Páginas de detalle (obra y producto) ---------- */
+.detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.detalle .imagen-caja {
+    border-radius: 6px;
+    aspect-ratio: 4 / 3;
+}
+
+.detalle-info h1 { margin-top: 0; }
+.precio-grande { font-size: 1.6rem; font-weight: bold; color: var(--granate); margin: 0 0 12px; }
+
+/* ---------- Historia: línea de tiempo ---------- */
+article {
+    position: relative;
+    border-left: 3px solid var(--dorado);
+    padding: 0 0 8px 24px;
+    margin: 0 0 28px 8px;
+}
+
+article::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 6px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--granate);
+    border: 3px solid var(--crema);
+}
+
+article h2 { margin-top: 0; }
+article img { border-radius: 6px; }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll {
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #ffffff;
+}
+
+caption {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: bold;
+    font-family: Georgia, serif;
+}
+
+th {
+    background: var(--carbon);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+}
+
+td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--borde);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(even) { background: #faf6ee; }
+
+td ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* ---------- Mensajes ---------- */
+.error,
+.exito {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 0 0 16px;
+}
+
+.error {
+    background: #fdecea;
+    border-left: 4px solid #b3261e;
+    color: #7a1410;
+}
+
+.exito {
+    background: #e7f4ea;
+    border-left: 4px solid #2e7d32;
+    color: #1b4d20;
+}
+
+/* ---------- Formularios ---------- */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    font: inherit;
+    padding: 9px 10px;
+    border: 1px solid #8a7f72;
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--texto);
+}
+
+.formulario {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 24px;
+    max-width: 560px;
+}
+
+.formulario br { display: none; }
+
+.formulario label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 6px;
+}
+
+.formulario label:first-of-type { margin-top: 0; }
+
+.formulario input[type="text"],
+.formulario input[type="email"],
+.formulario input[type="password"],
+.formulario input[type="number"],
+.formulario select,
+.formulario textarea {
+    width: 100%;
+}
+
+.formulario button {
+    margin-top: 22px;
+    margin-right: 10px;
+}
+
+/* Login y registro: formulario centrado */
+.centrado h1 { text-align: center; }
+.centrado .formulario { margin: 0 auto; }
+.centrado > p { text-align: center; }
+
+/* Secciones tipo tarjeta (Mi cuenta) */
+.panel {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.panel h2 { margin-top: 0; }
+
+.panel .formulario {
+    border: none;
+    padding: 0;
+    max-width: 480px;
+}
+
+/* ---------- Paneles de Empleado y Administrador: menú a la izquierda ---------- */
+main:has(> .menu-panel) {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: start;
+}
+
+main:has(> .menu-panel) > * {
+    grid-column: 2;
+}
+
+main:has(> .menu-panel) > .menu-panel {
+    grid-column: 1;
+    grid-row: 1 / span 40;
+}
+
+.menu-panel {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-panel strong {
+    font-family: Georgia, serif;
+    padding: 0 12px 6px;
+}
+
+.menu-panel a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 4px;
+    color: var(--negro);
+    text-decoration: none;
+}
+
+.menu-panel a:hover {
+    background: #f1e8d8;
+}
+
+/* ---------- Accesibilidad ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--negro);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta { transition: none; }
+    .tarjeta:hover { transform: none; }
+}
+
+/* ---------- Celulares y pantallas pequeñas ---------- */
+@media (max-width: 800px) {
+    main:has(> .menu-panel) {
+        display: block;
+    }
+
+    .menu-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .menu-panel strong {
+        width: 100%;
+    }
+
+    .detalle {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    main { padding: 20px 12px 30px; }
+    .cabecera-interior { padding: 10px 12px; }
+    .portada { padding: 60px 16px; }
+    .portada h1 { font-size: 2rem; }
+    .tarjetas { grid-template-columns: 1fr; }
+    th, td { padding: 6px 8px; font-size: 0.9rem; }
+    .formulario { padding: 16px; }
+}
+
+
+/* =====================================================================
+   MEJORAS DE ESTILO (agregadas al final; no modifican nada de lo anterior)
+   ===================================================================== */
+
+:root {
+    --sombra-suave: 0 1px 2px rgba(28, 25, 23, 0.06), 0 4px 14px rgba(28, 25, 23, 0.07);
+    --sombra-media: 0 2px 4px rgba(28, 25, 23, 0.08), 0 12px 28px rgba(28, 25, 23, 0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+::selection {
+    background: var(--dorado-claro);
+    color: var(--negro);
+}
+
+/* Pie de página siempre abajo, aunque la página tenga poco contenido */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    animation: aparecer 0.45s ease both;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+h1, h2, h3 { text-wrap: balance; }
+
+/* ---------- Cabecera y pie (las etiquetas del fragmento no traen clases) ---------- */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 12px max(20px, calc((100% - 1100px) / 2 + 20px));
+    background: linear-gradient(180deg, #1c1917 0%, #26201d 100%);
+    border-bottom: 3px solid var(--dorado);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+body > header h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 1.45rem;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+}
+
+/* Rombo dorado antes del nombre del museo */
+body > header h2::before {
+    content: "";
+    flex: none;
+    width: 11px;
+    height: 11px;
+    background: var(--dorado);
+    transform: rotate(45deg);
+}
+
+body > header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 4px;
+}
+
+body > header nav span { display: contents; }
+
+body > header nav a {
+    position: relative;
+    color: #f0e6d2;
+    text-decoration: none;
+    font-size: 0.97rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+}
+
+body > header nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Subrayado dorado que crece al pasar el mouse */
+body > header nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    background: var(--dorado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+body > header nav a:hover::after { transform: scaleX(1); }
+
+/* Último enlace del grupo (Registrarse / Cerrar sesión) como botón dorado */
+body > header nav > span > a:last-child {
+    margin-left: 6px;
+    color: var(--dorado-claro);
+    border: 1px solid var(--dorado);
+}
+
+body > header nav > span > a:last-child:hover {
+    background: var(--dorado);
+    color: var(--negro);
+}
+
+body > header nav > span > a:last-child::after { display: none; }
+
+body > header hr { display: none; }
+
+body > header a:focus-visible { outline-color: var(--dorado-claro); }
+
+body > footer {
+    flex-shrink: 0;
+    margin-top: 48px;
+    padding: 28px 20px;
+    background: var(--negro);
+    color: #d9cfbf;
+    text-align: center;
+    font-size: 0.92rem;
+    border-top: 3px solid var(--dorado);
+}
+
+body > footer p { margin: 0; letter-spacing: 0.3px; }
+
+/* ---------- Títulos y enlaces ---------- */
+h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+
+/* Línea dorada bajo el título principal de cada página */
+main h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 12px;
+    background: var(--dorado);
+    border-radius: 2px;
+}
+
+.centrado h1::after { margin-left: auto; margin-right: auto; }
+
+a { text-underline-offset: 3px; }
+
+/* ---------- Botones ---------- */
+.boton, button {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.boton:hover, button:hover {
+    box-shadow: 0 5px 12px rgba(94, 22, 33, 0.3);
+    transform: translateY(-1px);
+}
+
+.boton:active, button:active {
+    transform: none;
+    box-shadow: none;
+}
+
+td button, td button:hover { box-shadow: none; transform: none; }
+
+.portada .boton { padding: 12px 28px; }
+
+/* Filtros de la tienda y de aprobaciones: botones en forma de pastilla */
+main > p:has(> a.boton + a.boton) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+main > p:has(> a.boton + a.boton) > a.boton {
+    background: #ffffff;
+    color: var(--negro);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    padding: 7px 20px;
+    box-shadow: none;
+}
+
+main > p:has(> a.boton + a.boton) > a.boton:hover {
+    background: var(--negro);
+    border-color: var(--negro);
+    color: var(--dorado-claro);
+    transform: none;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta { box-shadow: var(--sombra-suave); }
+.tarjeta:hover { box-shadow: var(--sombra-media); border-color: var(--dorado); }
+
+.imagen-caja { overflow: hidden; }
+
+.imagen-caja img { transition: transform 0.5s ease; }
+.tarjeta:hover .imagen-caja img { transform: scale(1.06); }
+
+/* Deja aire entre el último texto y el botón */
+.tarjeta-cuerpo > :has(+ .boton) { margin-bottom: 10px; }
+
+.detalle-info {
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 28px 30px;
+    box-shadow: var(--sombra-suave);
+}
+
+.detalle .imagen-caja { box-shadow: var(--sombra-media); }
+
+/* ---------- Historia: cada hecho se ve como tarjeta ---------- */
+article {
+    background: #ffffff;
+    border-top: 1px solid var(--borde);
+    border-right: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 26px 20px 24px;
+    box-shadow: var(--sombra-suave);
+}
+
+article h2 span:first-child { color: var(--granate); }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll { box-shadow: var(--sombra-suave); border-radius: 10px; }
+
+th {
+    font-size: 0.78rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--dorado);
+}
+
+td { vertical-align: middle; }
+
+tbody tr { transition: background 0.12s; }
+tbody tr:hover { background: #f3ead9; }
+
+/* La última columna (acciones, estado, IP) es corta: no se parte en dos líneas.
+   Si tiene botones y falta espacio, los botones sí pueden bajar a la línea siguiente. */
+td:last-child { white-space: nowrap; }
+td:last-child:has(form) { white-space: normal; }
+
+td a { font-weight: 600; text-decoration: none; margin-right: 8px; }
+td a:hover { text-decoration: underline; }
+
+/* Acciones que piden confirmación (Eliminar, Rechazar): en rojo */
+td form[onsubmit] button { color: #8a1c14; border-color: #8a1c14; }
+
+td form[onsubmit] button:hover {
+    background: #8a1c14;
+    border-color: #8a1c14;
+    color: #ffffff;
+}
+
+/* ---------- Formularios y mensajes ---------- */
+input:focus, select:focus, textarea:focus {
+    border-color: var(--granate);
+    box-shadow: 0 0 0 4px rgba(122, 31, 43, 0.14);
+}
+
+.formulario {
+    border-top: 4px solid var(--dorado);
+    border-radius: 10px;
+    box-shadow: var(--sombra-suave);
+}
+
+.panel { border-radius: 10px; box-shadow: var(--sombra-suave); }
+.panel h2 { padding-bottom: 10px; border-bottom: 1px solid var(--borde); }
+
+.error, .exito { border-left-width: 5px; border-radius: 8px; }
+
+main form[method="get"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    background: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    box-shadow: var(--sombra-suave);
+}
+
+main form[method="get"] label { font-weight: 600; }
+
+/* ---------- Paneles de Empleado y Administrador ---------- */
+main:has(> .menu-panel) {
+    max-width: 1280px;
+    grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.menu-panel {
+    position: sticky;
+    top: 92px;
+    border-radius: 10px;
+    box-shadow: var(--sombra-suave);
+}
+
+.menu-panel strong {
+    display: block;
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--dorado);
+}
+
+.menu-panel a {
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.menu-panel a:hover {
+    background: var(--crema);
+    border-left-color: var(--dorado);
+    color: var(--granate);
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 1100px) {
+    main:has(> .menu-panel) { display: block; }
+
+    .menu-panel {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        margin-bottom: 20px;
+    }
+
+    .menu-panel strong { width: 100%; }
+}
+
+@media (max-width: 900px) {
+    .detalle { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+    body > header { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    main { animation: none; }
+    .boton, button, .imagen-caja img, body > header nav a::after { transition: none; }
+    .boton:hover, button:hover, .tarjeta:hover .imagen-caja img { transform: none; }
+}

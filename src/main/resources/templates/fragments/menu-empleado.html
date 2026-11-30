@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Menú del panel del Empleado (se repite en sus pantallas) -->
+    <nav class="menu-panel" th:fragment="menu">
+        <strong>Panel Empleado:</strong>
+        <a th:href="@{/empleado/obras}">Obras</a>
+        <a th:href="@{/empleado/historia}">Historia</a>
+        <a th:href="@{/empleado/productos}">Productos</a>
+        <a th:href="@{/empleado/compras}">Compras de clientes</a>
+    </nav>
+
+</body>
+</html>

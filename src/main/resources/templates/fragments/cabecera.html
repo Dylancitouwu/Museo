@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <!-- Cabecera que se repite en todas las páginas -->
+    <header th:fragment="cabecera">
+        <h2>The National Gallery</h2>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/historia}">Historia</a>
+            <a th:href="@{/obras}">Obras</a>
+            <a th:href="@{/tienda}">Tienda</a>
+
+            <!-- Si NO ha iniciado sesión -->
+            <span th:if="${session.rol == null}">
+                <a th:href="@{/login}">Iniciar sesión</a>
+                <a th:href="@{/registro}">Registrarse</a>
+            </span>
+
+            <!-- Si YA inició sesión -->
+            <span th:if="${session.rol != null}">
+                <a th:if="${session.rol == 'cliente'}" th:href="@{/carrito}">Carrito</a>
+                <a th:if="${session.rol == 'cliente'}" th:href="@{/cliente}">Mi cuenta</a>
+                <a th:if="${session.rol == 'empleado'}" th:href="@{/empleado}">Mi panel</a>
+                <a th:if="${session.rol == 'administrador'}" th:href="@{/admin}">Mi panel</a>
+                <a th:href="@{/logout}">Cerrar sesión</a>
+            </span>
+        </nav>
+        <hr>
+    </header>
+
+    <!-- Pie de página que se repite en todas las páginas -->
+    <footer th:fragment="pie">
+        <p>© The National Gallery – Londres (proyecto académico)</p>
+    </footer>
+
+</body>
+</html>

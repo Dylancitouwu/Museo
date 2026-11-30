@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main class="centrado">
+        <h1>Registrarse</h1>
+
+        <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+        <p th:if="${exito}" class="exito" role="status">
+            <span th:text="${exito}"></span>
+            <a th:href="@{/login}">Iniciar sesión</a>
+        </p>
+
+        <form class="formulario" th:action="@{/registro}" method="post">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" th:value="${nombre}" autocomplete="name" required>
+
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" th:value="${correo}" autocomplete="email" required>
+
+            <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
+            <input type="password" id="contrasena" name="contrasena" pattern=".{8,}"
+                   title="Mínimo 8 caracteres" autocomplete="new-password" required>
+
+            <label for="confirmar">Confirmar contraseña</label>
+            <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" required>
+
+            <button type="submit">Crear cuenta</button>
+        </form>
+
+        <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

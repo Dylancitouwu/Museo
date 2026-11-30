@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Obras - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <h1>Obras</h1>
+
+        <form th:action="@{/obras}" method="get" style="margin-bottom: 24px;">
+            <label for="q">Buscar por título o artista</label>
+            <input type="text" id="q" name="q" th:value="${q}" style="min-width: 240px;">
+            <button type="submit">Buscar</button>
+            <a th:href="@{/obras}">Ver todas</a>
+        </form>
+
+        <div class="tarjetas">
+            <div class="tarjeta" th:each="o : ${obras}">
+                <div class="imagen-caja">
+                    <span class="imagen-texto" aria-hidden="true" th:text="${o.titulo}">Título</span>
+                    <img th:if="${o.imagen != null}" th:src="@{'/img/' + ${o.imagen}}" th:alt="${o.titulo}" onerror="this.remove()">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h2 th:text="${o.titulo}">Título de la obra</h2>
+                    <p class="tarjeta-meta"><span th:text="${o.artista}">Artista</span>, <span th:text="${o.anio}">0000</span></p>
+                    <a class="boton" th:href="@{/obras/{id}(id=${o.idObra})}">Ver detalle</a>
+                </div>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(obras)}">No se encontraron obras.</p>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

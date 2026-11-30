@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi cuenta - The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <h1>Mi cuenta</h1>
+        <p>Hola, <span th:text="${nombre}"></span>.</p>
+
+        <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
+        <p th:if="${exito}" th:text="${exito}" class="exito" role="status"></p>
+
+        <section class="panel">
+            <h2>Cambiar contraseña</h2>
+            <form class="formulario" th:action="@{/cliente/password}" method="post">
+                <label for="actual">Contraseña actual</label>
+                <input type="password" id="actual" name="actual" autocomplete="current-password" required>
+
+                <label for="nueva">Contraseña nueva (mínimo 8 caracteres)</label>
+                <input type="password" id="nueva" name="nueva" pattern=".{8,}" title="Mínimo 8 caracteres"
+                       autocomplete="new-password" required>
+
+                <label for="confirmar">Confirmar contraseña nueva</label>
+                <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" required>
+
+                <button type="submit">Guardar</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Histórico de mis compras</h2>
+            <p th:if="${#lists.isEmpty(compras)}">
+                Todavía no has hecho compras. <a th:href="@{/tienda}">Ir a la tienda</a>
+            </p>
+
+            <div class="tabla-scroll" th:if="${!#lists.isEmpty(compras)}">
+                <table>
+                    <caption>Mis compras</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">N.º</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Productos</th>
+                            <th scope="col">Fecha de visita</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c : ${compras}">
+                            <td th:text="${c.idCompra}">1</td>
+                            <td th:text="${c.fecha}">dd/mm/aaaa</td>
+                            <td>
+                                <ul>
+                                    <li th:each="linea : ${c.lineas}" th:text="${linea}">1 x Producto</li>
+                                </ul>
+                            </td>
+                            <td th:text="${c.fechaVisita}">-</td>
+                            <td th:text="'$ ' + ${#numbers.formatDecimal(c.total, 1, 2)}">$ 0.00</td>
+                            <td th:text="${c.estado}">pendiente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

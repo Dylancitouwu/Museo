@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compras de clientes - Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-empleado :: menu}"></nav>
+
+        <h1>Histórico de compras de todos los clientes</h1>
+
+        <form th:action="@{/empleado/compras}" method="get">
+            <label for="desde">Desde</label>
+            <input type="date" id="desde" name="desde" th:value="${desde}">
+            <label for="hasta">Hasta</label>
+            <input type="date" id="hasta" name="hasta" th:value="${hasta}">
+            <button type="submit">Filtrar</button>
+            <a th:href="@{/empleado/compras}">Ver todas</a>
+        </form>
+        <br>
+
+        <p th:if="${#lists.isEmpty(compras)}">No hay compras en ese rango de fechas.</p>
+
+        <div class="tabla-scroll" th:if="${!#lists.isEmpty(compras)}">
+            <table>
+                <caption>Compras (de la más nueva a la más antigua)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">N.º</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Productos</th>
+                        <th scope="col">Fecha de visita</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${compras}">
+                        <td th:text="${c.idCompra}">1</td>
+                        <td th:text="${c.fecha}">dd/mm/aaaa</td>
+                        <td th:text="${c.cliente}">Cliente</td>
+                        <td>
+                            <ul>
+                                <li th:each="linea : ${c.lineas}" th:text="${linea}">1 x Producto</li>
+                            </ul>
+                        </td>
+                        <td th:text="${c.fechaVisita}">-</td>
+                        <td th:text="'$ ' + ${#numbers.formatDecimal(c.total, 1, 2)}">$ 0.00</td>
+                        <td th:text="${c.estado}">pendiente</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The National Gallery</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <!-- Portada: si no existe la imagen portada.jpg se ve un fondo de color -->
+    <section class="portada">
+        <h1>Bienvenido a The National Gallery</h1>
+        <p>Descubre la historia del museo, su colección de obras y la tienda oficial.</p>
+        <div class="botones">
+            <a class="boton" th:href="@{/obras}">Explorar las obras</a>
+            <a class="boton boton-claro" th:href="@{/tienda}">Visitar la tienda</a>
+        </div>
+    </section>
+
+    <main>
+        <h2 class="titulo-seccion">Descubre el museo</h2>
+
+        <div class="tarjetas">
+            <div class="tarjeta">
+                <div class="imagen-caja">
+                    <span class="imagen-texto" aria-hidden="true">Historia</span>
+                    <img th:src="@{/img/edificio.jpg}" alt="" onerror="this.remove()">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h2>Historia</h2>
+                    <p>Conoce cómo nació el museo y cómo ha crecido con el tiempo.</p>
+                    <a class="boton" th:href="@{/historia}">Ver más</a>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="imagen-caja">
+                    <span class="imagen-texto" aria-hidden="true">Obras</span>
+                    <img th:src="@{/img/girasoles.jpg}" alt="" onerror="this.remove()">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h2>Obras</h2>
+                    <p>Explora la colección de pinturas y busca por artista o título.</p>
+                    <a class="boton" th:href="@{/obras}">Ver más</a>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="imagen-caja">
+                    <span class="imagen-texto" aria-hidden="true">Tienda</span>
+                    <img th:src="@{/img/taza.jpg}" alt="" onerror="this.remove()">
+                </div>
+                <div class="tarjeta-cuerpo">
+                    <h2>Tienda</h2>
+                    <p>Entradas, libros, postales y recuerdos del museo.</p>
+                    <a class="boton" th:href="@{/tienda}">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>

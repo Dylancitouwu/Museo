@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos - Empleado</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecera :: cabecera}"></header>
+
+    <main>
+        <nav th:replace="~{fragments/menu-empleado :: menu}"></nav>
+
+        <h1>Gestionar productos</h1>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+        <p th:if="${exito}" th:text="${exito}" class="exito"></p>
+
+        <p><a class="boton" th:href="@{/empleado/productos/nuevo}">+ Nuevo producto</a></p>
+
+        <div class="tabla-scroll">
+            <table>
+                <caption>Productos de la tienda</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td th:text="${p.idProducto}">1</td>
+                        <td th:text="${p.nombre}">Nombre</td>
+                        <td th:text="${p.tipo}">entrada</td>
+                        <td th:text="'$ ' + ${#numbers.formatDecimal(p.precio, 1, 2)}">$ 0.00</td>
+                        <td th:text="${p.stock}">0</td>
+                        <td>
+                            <a th:href="@{/empleado/productos/editar/{id}(id=${p.idProducto})}">Editar</a>
+                            <form th:action="@{/empleado/productos/eliminar/{id}(id=${p.idProducto})}" method="post" style="display: inline;"
+                                  onsubmit="return confirm('¿Eliminar este producto?');">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/cabecera :: pie}"></footer>
+</body>
+</html>
