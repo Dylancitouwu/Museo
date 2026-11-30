@@ -11,6 +11,11 @@
             <a th:href="@{/obras}">Obras</a>
             <a th:href="@{/tienda}">Tienda</a>
 
+            <!-- Carrito siempre visible para visitantes y clientes con contador en vivo -->
+            <a th:if="${session.rol == null or session.rol == 'cliente'}" th:href="@{/carrito}" class="enlace-carrito-nav">
+                Carrito <span class="contador-carrito" th:if="${cantidadCarrito != null and cantidadCarrito > 0}" th:text="${cantidadCarrito}">0</span>
+            </a>
+
             <!-- Si NO ha iniciado sesión -->
             <span th:if="${session.rol == null}">
                 <a th:href="@{/login}">Iniciar sesión</a>
@@ -19,10 +24,11 @@
 
             <!-- Si YA inició sesión -->
             <span th:if="${session.rol != null}">
-                <a th:if="${session.rol == 'cliente'}" th:href="@{/carrito}">Carrito</a>
                 <a th:if="${session.rol == 'cliente'}" th:href="@{/cliente}">Mi cuenta</a>
                 <a th:if="${session.rol == 'empleado'}" th:href="@{/empleado}">Mi panel</a>
-                <a th:if="${session.rol == 'administrador'}" th:href="@{/admin}">Mi panel</a>
+                <a th:if="${session.rol == 'administrador'}" th:href="@{/admin/aprobaciones}">
+                    Mi panel <span class="contador-carrito" th:if="${comprasPendientesCount != null and comprasPendientesCount > 0}" th:text="${comprasPendientesCount}">0</span>
+                </a>
                 <a th:href="@{/logout}">Cerrar sesión</a>
             </span>
         </nav>

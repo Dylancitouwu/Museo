@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Aprobar registros - Administrador</title>
+    <title>Aprobar compras - Administrador</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
@@ -12,60 +12,60 @@
     <main>
         <nav th:replace="~{fragments/menu-admin :: menu}"></nav>
 
-        <h1>Aprobar registros de clientes</h1>
+        <h1>Aprobar solicitudes de compra</h1>
         <p th:if="${error}" th:text="${error}" class="error"></p>
         <p th:if="${exito}" th:text="${exito}" class="exito"></p>
 
-        <p>
-            Ver:
-            <a class="boton" th:href="@{/admin/aprobaciones}">Pendientes</a>
-            <a class="boton" th:href="@{/admin/aprobaciones(estado='aprobada')}">Aprobadas</a>
-            <a class="boton" th:href="@{/admin/aprobaciones(estado='rechazada')}">Rechazadas</a>
-            <a class="boton" th:href="@{/admin/aprobaciones(estado='todas')}">Todas</a>
+        <p class="barra-filtros">
+            <a class="boton" th:classappend="${estado == 'pendiente'} ? 'activo' : ''" th:href="@{/admin/aprobaciones}">Pendientes</a>
+            <a class="boton" th:classappend="${estado == 'aprobada'} ? 'activo' : ''" th:href="@{/admin/aprobaciones(estado='aprobada')}">Aprobadas</a>
+            <a class="boton" th:classappend="${estado == 'rechazada'} ? 'activo' : ''" th:href="@{/admin/aprobaciones(estado='rechazada')}">Rechazadas</a>
+            <a class="boton" th:classappend="${estado == 'todas'} ? 'activo' : ''" th:href="@{/admin/aprobaciones(estado='todas')}">Todas</a>
         </p>
-        <p>Mostrando: <strong th:text="${estado}">pendiente</strong></p>
 
-        <p th:if="${#lists.isEmpty(compras)}">No hay compras en esta lista.</p>
+        <p th:if="${#lists.isEmpty(compras)}" class="panel">No hay solicitudes de compra en este estado.</p>
 
         <div class="tabla-scroll" th:if="${!#lists.isEmpty(compras)}">
             <table>
-                <caption>Compras de los clientes</caption>
+                <caption>Solicitudes de compra de clientes (filtrando: <span th:text="${estado}">pendiente</span>)</caption>
                 <thead>
                     <tr>
                         <th scope="col">N.º</th>
                         <th scope="col">Fecha</th>
                         <th scope="col">Cliente</th>
-                        <th scope="col">Productos</th>
-                        <th scope="col">Fecha de visita</th>
+                        <th scope="col">Lista de ítems solicitados</th>
+                        <th scope="col">Fecha visita</th>
                         <th scope="col">Total</th>
                         <th scope="col">Estado</th>
-                        <th scope="col">Acciones</th>
+                        <th scope="col">Decisión</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="c : ${compras}">
-                        <td th:text="${c.idCompra}">1</td>
+                        <td th:text="'#' + ${c.idCompra}">#1</td>
                         <td th:text="${c.fecha}">dd/mm/aaaa</td>
                         <td th:text="${c.cliente}">Cliente</td>
                         <td>
                             <ul>
-                                <li th:each="linea : ${c.lineas}" th:text="${linea}">1 x Producto</li>
+                                <li th:each="linea : ${c.lineas}" th:text="${linea}">1 × Producto</li>
                             </ul>
                         </td>
                         <td th:text="${c.fechaVisita}">-</td>
-                        <td th:text="'$ ' + ${#numbers.formatDecimal(c.total, 1, 2)}">$ 0.00</td>
-                        <td th:text="${c.estado}">pendiente</td>
+                        <td><strong th:text="'$ ' + ${#numbers.formatDecimal(c.total, 1, 2)}">$ 0.00</strong></td>
                         <td>
-                            <div th:if="${c.estado == 'pendiente'}">
+                            <span class="estado-badge" th:classappend="${c.estado}" th:text="${c.estado}">pendiente</span>
+                        </td>
+                        <td>
+                            <div th:if="${c.estado == 'pendiente'}" class="acciones-aprobacion">
                                 <form th:action="@{/admin/aprobaciones/aprobar/{id}(id=${c.idCompra})}" method="post" style="display: inline;">
-                                    <button type="submit">Aprobar</button>
+                                    <button type="submit" class="boton-aprobar">✓ Aprobar</button>
                                 </form>
                                 <form th:action="@{/admin/aprobaciones/rechazar/{id}(id=${c.idCompra})}" method="post" style="display: inline;"
                                       onsubmit="return confirm('¿Rechazar esta compra? El stock volverá a la tienda.');">
-                                    <button type="submit">Rechazar</button>
+                                    <button type="submit">✕ Rechazar</button>
                                 </form>
                             </div>
-                            <span th:if="${c.estado != 'pendiente'}">-</span>
+                            <span th:if="${c.estado != 'pendiente'}">—</span>
                         </td>
                     </tr>
                 </tbody>

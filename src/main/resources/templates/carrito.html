@@ -3,64 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Carrito - The National Gallery</title>
+    <title>Mi carrito - The National Gallery</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
     <header th:replace="~{fragments/cabecera :: cabecera}"></header>
 
     <main>
-        <h1>Mi carrito</h1>
+        <h1>Lista de compra en mi carrito</h1>
 
+        <p th:if="${exito}" th:text="${exito}" class="exito" role="status"></p>
         <p th:if="${error}" th:text="${error}" class="error" role="alert"></p>
 
-        <p th:if="${#lists.isEmpty(lineas)}">
-            Tu carrito está vacío. <a th:href="@{/tienda}">Ir a la tienda</a>
-        </p>
+        <!-- Estado vacío -->
+        <section th:if="${#lists.isEmpty(lineas)}" class="panel carrito-vacio">
+            <h2>Tu carrito todavía no tiene artículos</h2>
+            <p>Explora las entradas, libros ilustrados, postales y recuerdos de la tienda para armar tu lista y enviarla a aprobación.</p>
+            <p style="margin-top: 16px;"><a class="boton" th:href="@{/tienda}">Explorar productos en la tienda →</a></p>
+        </section>
 
-        <div th:if="${!#lists.isEmpty(lineas)}">
-            <div class="tabla-scroll">
-                <table>
-                    <caption>Productos en el carrito</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Producto</th>
-                            <th scope="col">Precio</th>
-                            <th scope="col">Cantidad</th>
-                            <th scope="col">Subtotal</th>
-                            <th scope="col">Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="l : ${lineas}">
-                            <td th:text="${l.producto.nombre}">Producto</td>
-                            <td th:text="'$ ' + ${#numbers.formatDecimal(l.producto.precio, 1, 2)}">$ 0.00</td>
-                            <td th:text="${l.cantidad}">1</td>
-                            <td th:text="'$ ' + ${#numbers.formatDecimal(l.subtotal, 1, 2)}">$ 0.00</td>
-                            <td>
-                                <form th:action="@{/carrito/quitar/{id}(id=${l.producto.idProducto})}" method="post">
-                                    <button type="submit">Quitar</button>
-                                </form>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- Carrito con productos en lista -->
+        <div th:if="${!#lists.isEmpty(lineas)}" class="carrito-grid">
+            <!-- Columna izquierda: tabla interactiva de ítems agregados -->
+            <div>
+                <div class="tabla-scroll">
+                    <table>
+                        <caption>Artículos agregados (<span th:text="${totalArticulos}">0</span> unidades en lista)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Artículo</th>
+                                <th scope="col">Precio unit.</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col">Quitar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="l : ${lineas}">
+                                <td>
+                                    <div class="item-carrito-info">
+                                        <img th:if="${l.producto.imagen != null}" th:src="@{'/img/' + ${l.producto.imagen}}"
+                                             th:alt="${l.producto.nombre}" class="miniatura-carrito" onerror="this.remove()">
+                                        <div>
+                                            <a th:href="@{/tienda/{id}(id=${l.producto.idProducto})}" th:text="${l.producto.nombre}">Producto</a>
+                                            <br>
+                                            <small class="tarjeta-meta" th:text="'Categoría: ' + ${l.producto.tipo} + ' · Disponibles: ' + ${l.producto.stock}">Tipo</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td th:text="'$ ' + ${#numbers.formatDecimal(l.producto.precio, 1, 2)}">$ 0.00</td>
+                                <td>
+                                    <div class="control-cantidad">
+                                        <form th:action="@{/carrito/actualizar}" method="post">
+                                            <input type="hidden" name="idProducto" th:value="${l.producto.idProducto}">
+                                            <input type="hidden" name="cantidad" th:value="${l.cantidad - 1}">
+                                            <button type="submit" aria-label="Disminuir cantidad">−</button>
+                                        </form>
+                                        <span class="cantidad-numero" th:text="${l.cantidad}">1</span>
+                                        <form th:action="@{/carrito/actualizar}" method="post">
+                                            <input type="hidden" name="idProducto" th:value="${l.producto.idProducto}">
+                                            <input type="hidden" name="cantidad" th:value="${l.cantidad + 1}">
+                                            <button type="submit" th:disabled="${l.cantidad >= l.producto.stock}" aria-label="Aumentar cantidad">+</button>
+                                        </form>
+                                    </div>
+                                </td>
+                                <td><strong th:text="'$ ' + ${#numbers.formatDecimal(l.subtotal, 1, 2)}">$ 0.00</strong></td>
+                                <td>
+                                    <form th:action="@{/carrito/quitar/{id}(id=${l.producto.idProducto})}" method="post">
+                                        <button type="submit">Quitar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="acciones-bajo-carrito">
+                    <a class="boton boton-contorno" th:href="@{/tienda}">← Seguir agregando artículos</a>
+                    <form th:action="@{/carrito/vaciar}" method="post" onsubmit="return confirm('¿Vaciar todos los artículos de tu lista?');">
+                        <button type="submit" class="boton boton-contorno">Vaciar lista</button>
+                    </form>
+                </div>
             </div>
 
-            <section class="panel" style="margin-top: 24px;">
-                <p class="precio-grande">Total: <span th:text="'$ ' + ${#numbers.formatDecimal(total, 1, 2)}">$ 0.00</span></p>
+            <!-- Columna derecha: Resumen de lista y envío a aprobación del Administrador -->
+            <aside class="panel resumen-carrito">
+                <h2>Resumen de tu solicitud</h2>
+                <p class="tarjeta-meta" style="margin-top: 0;">Revisa los ítems que se enviarán al administrador:</p>
 
-                <form class="formulario" th:action="@{/carrito/comprar}" method="post">
-                    <div th:if="${hayEntradas}">
-                        <label for="fechaVisita">Fecha de visita (para tus entradas)</label>
-                        <input type="date" id="fechaVisita" name="fechaVisita" th:min="${hoy}" required>
-                    </div>
-                    <button type="submit">Comprar</button>
-                </form>
-            </section>
+                <ul class="lista-resumen-carrito">
+                    <li th:each="l : ${lineas}">
+                        <span><strong th:text="${l.cantidad} + ' × '">1 × </strong><span th:text="${l.producto.nombre}">Producto</span></span>
+                        <strong th:text="'$ ' + ${#numbers.formatDecimal(l.subtotal, 1, 2)}">$ 0.00</strong>
+                    </li>
+                </ul>
+
+                <div class="total-resumen-caja">
+                    <span>Total (<span th:text="${totalArticulos}">0</span> ítems):</span>
+                    <strong class="precio-grande" style="margin: 0;" th:text="'$ ' + ${#numbers.formatDecimal(total, 1, 2)}">$ 0.00</strong>
+                </div>
+
+                <p class="nota-aprobacion">
+                    📋 Al enviar tu pedido quedará en estado <strong>Pendiente</strong> hasta que el Administrador lo revise y apruebe.
+                </p>
+
+                <!-- Si inició sesión como cliente: formulario directo de envío a aprobación -->
+                <div th:if="${session.rol == 'cliente'}">
+                    <form class="formulario" th:action="@{/carrito/comprar}" method="post">
+                        <div th:if="${hayEntradas}" style="margin-bottom: 14px;">
+                            <label for="fechaVisita">Fecha de visita (para tus entradas)</label>
+                            <input type="date" id="fechaVisita" name="fechaVisita" th:min="${hoy}" th:value="${hoy}" required>
+                        </div>
+                        <button type="submit" class="boton boton-ancho">Enviar compra a aprobación</button>
+                    </form>
+                </div>
+
+                <!-- Si todavía no ha iniciado sesión: conserva el carrito y lo lleva al login -->
+                <div th:if="${session.rol == null}">
+                    <p style="font-size: 0.92rem; color: #4f4740;">
+                        Inicia sesión con tu cuenta de cliente para enviar esta lista a aprobación (tus artículos no se borrarán):
+                    </p>
+                    <a class="boton boton-ancho" style="text-align: center;" th:href="@{/login(next='/carrito')}">Iniciar sesión y enviar a aprobación</a>
+                    <p style="text-align: center; margin: 10px 0 0; font-size: 0.9rem;">
+                        ¿Aún no tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a>
+                    </p>
+                </div>
+
+                <!-- Si está como admin o empleado -->
+                <div th:if="${session.rol != null and session.rol != 'cliente'}">
+                    <p class="error" style="margin: 0;">Solo los clientes pueden enviar solicitudes. Cierra sesión e ingresa como cliente.</p>
+                </div>
+            </aside>
         </div>
-
-        <p><a th:href="@{/tienda}">← Seguir comprando</a></p>
     </main>
 
     <footer th:replace="~{fragments/cabecera :: pie}"></footer>

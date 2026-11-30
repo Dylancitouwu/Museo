@@ -1550,3 +1550,270 @@ main > p.barra-filtros > a.boton.activo {
         left: -26px;
     }
 }
+
+
+/* =====================================================================
+   CARRITO INTERACTIVO, CONTADORES Y FLUJO DE APROBACIÓN
+   ===================================================================== */
+
+.contador-carrito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--dorado-vivo);
+    color: #1a1411;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.aviso-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cabecera-tienda-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.cabecera-tienda-acciones .barra-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cabecera-tienda-acciones .barra-filtros > a.boton {
+    background: #ffffff;
+    color: var(--negro);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    padding: 7px 18px;
+    box-shadow: none;
+}
+
+.cabecera-tienda-acciones .barra-filtros > a.boton:hover {
+    background: var(--negro);
+    border-color: var(--negro);
+    color: var(--dorado-claro);
+}
+
+.cabecera-tienda-acciones .barra-filtros > a.boton.activo {
+    background: var(--vino-vivo);
+    border-color: var(--vino-vivo);
+    color: #ffffff;
+}
+
+.fila-precio-stock {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.acciones-tarjeta-tienda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.acciones-tarjeta-tienda .boton {
+    margin-top: 0;
+    padding: 8px 13px;
+    font-size: 0.92rem;
+}
+
+.form-detalle-compra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* ---------- Vista de Carrito en 2 columnas ---------- */
+.carrito-vacio {
+    text-align: center;
+    padding: 42px 24px;
+}
+
+.carrito-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.item-carrito-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.miniatura-carrito {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    flex-shrink: 0;
+}
+
+.control-cantidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-cantidad form {
+    display: inline;
+}
+
+.control-cantidad button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    line-height: 1;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.control-cantidad button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cantidad-numero {
+    min-width: 26px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.acciones-bajo-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.resumen-carrito {
+    position: sticky;
+    top: 90px;
+    border-top: 4px solid var(--dorado-vivo);
+}
+
+.lista-resumen-carrito {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 16px;
+    border-top: 1px dashed var(--borde);
+    border-bottom: 1px dashed var(--borde);
+}
+
+.lista-resumen-carrito li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1eadc;
+    font-size: 0.93rem;
+}
+
+.lista-resumen-carrito li:last-child {
+    border-bottom: none;
+}
+
+.total-resumen-caja {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 14px 0;
+}
+
+.nota-aprobacion {
+    background: #fdf6e4;
+    border: 1px solid #e6d19c;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: #523d13;
+    margin: 0 0 16px;
+}
+
+.boton-ancho {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 1rem;
+}
+
+/* ---------- Insignias de Estado y Aprobación ---------- */
+.estado-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.estado-badge.pendiente {
+    background: #fff4d6;
+    color: #7a5200;
+    border: 1px solid #e6c677;
+}
+
+.estado-badge.aprobada {
+    background: #e4f5e8;
+    color: #1b5e20;
+    border: 1px solid #9dd1a7;
+}
+
+.estado-badge.rechazada {
+    background: #fde8e8;
+    color: #8a1c14;
+    border: 1px solid #ebadad;
+}
+
+.acciones-aprobacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+td button.boton-aprobar {
+    color: #1b5e20;
+    border-color: #2e7d32;
+    background: #eef8f0;
+}
+
+td button.boton-aprobar:hover {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .carrito-grid {
+        grid-template-columns: 1fr;
+    }
+    .resumen-carrito {
+        position: static;
+    }
+}

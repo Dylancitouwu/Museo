@@ -1,5 +1,7 @@
 package com.nationalgallery.nationalgallery.controller;
 
+import java.util.Map;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,7 +30,8 @@ public class LoginController {
 
 	// Muestra el formulario de inicio de sesión
 	@GetMapping("/login")
-	public String mostrarLogin() {
+	public String mostrarLogin(@RequestParam(value = "next", required = false) String next, Model model) {
+		model.addAttribute("next", next);
 		return "login";
 	}
 
@@ -36,6 +39,7 @@ public class LoginController {
 	@PostMapping("/login")
 	public String iniciarSesion(@RequestParam("correo") String correo,
 			@RequestParam("contrasena") String contrasena,
+			@RequestParam(value = "next", required = false) String next,
 			HttpServletRequest request, HttpSession session, Model model) {
 
 		Usuario u = usuarioRepository.findByCorreo(correo);
@@ -44,6 +48,7 @@ public class LoginController {
 		if (u == null || !encoder.matches(contrasena, u.getContrasena())) {
 			bitacoraService.registrar("Intento de inicio de sesión fallido: " + correo, request, null);
 			model.addAttribute("error", "Correo o contraseña incorrectos.");
+			model.addAttribute("next", next);
 			return "login";
 		}
 
@@ -51,21 +56,28 @@ public class LoginController {
 		if (Boolean.TRUE.equals(u.getBloqueado())) {
 			bitacoraService.registrar("Intento de inicio de sesión de usuario bloqueado: " + correo, request, u.getIdUsuario());
 			model.addAttribute("error", "Tu usuario está bloqueado. Comunícate con el administrador.");
+			model.addAttribute("next", next);
 			return "login";
 		}
 
-		// 3. Todo bien: guardamos los datos en la sesión
+		// 3. Todo bien: guardamos los datos en la sesión (conservando cualquier ítem previo del carrito)
 		session.setAttribute("idUsuario", u.getIdUsuario());
 		session.setAttribute("nombre", u.getNombre());
 		session.setAttribute("rol", u.getRol());
 		bitacoraService.registrar("Inicio de sesión: " + correo, request, u.getIdUsuario());
 
-		// 4. Cada rol va a su propia pantalla
+		// 4. Cada rol va a su propia pantalla (y si el cliente ya tenía ítems en el carrito, vuelve al carrito)
 		if (u.getRol().equals("administrador")) {
 			return "redirect:/admin";
 		}
 		if (u.getRol().equals("empleado")) {
 			return "redirect:/empleado";
+		}
+
+		@SuppressWarnings("unchecked")
+		Map<Long, Integer> carrito = (Map<Long, Integer>) session.getAttribute("carrito");
+		if ("/carrito".equals(next) || (carrito != null && !carrito.isEmpty())) {
+			return "redirect:/carrito";
 		}
 		return "redirect:/cliente";
 	}
@@ -77,7 +89,7 @@ public class LoginController {
 		if (idUsuario != null) {
 			bitacoraService.registrar("Cierre de sesión", request, idUsuario);
 		}
-		session.invalidate(); // borra la sesión
+		session.invalidate();
 		return "redirect:/login";
 	}
 
