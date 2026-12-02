@@ -29,11 +29,10 @@ public class CompraService {
 		this.productoRepository = productoRepository;
 	}
 
-	// @Transactional = "todo o nada": si algo falla, no se guarda nada a medias
 	@Transactional
 	public Compra comprar(Long idUsuario, Map<Long, Integer> carrito, LocalDate fechaVisita) {
 
-		// 1. Revisamos que haya stock y calculamos el total
+		// 1. Stock y calcular total
 		BigDecimal total = BigDecimal.ZERO;
 		for (Map.Entry<Long, Integer> item : carrito.entrySet()) {
 			Producto p = productoRepository.findById(item.getKey()).orElse(null);
@@ -46,7 +45,7 @@ public class CompraService {
 			total = total.add(p.getPrecio().multiply(BigDecimal.valueOf(item.getValue())));
 		}
 
-		// 2. Guardamos la compra (queda pendiente hasta que el administrador la apruebe)
+		// 2. Guarda compra (por aprobar)
 		Compra compra = new Compra();
 		compra.setIdUsuario(idUsuario);
 		compra.setFecha(LocalDateTime.now());
@@ -55,7 +54,7 @@ public class CompraService {
 		compra.setEstado("pendiente");
 		compra = compraRepository.save(compra);
 
-		// 3. Guardamos cada producto de la compra y descontamos el stock
+		// 3. Guarda cada producto de compra y descontamos al stock
 		for (Map.Entry<Long, Integer> item : carrito.entrySet()) {
 			Producto p = productoRepository.findById(item.getKey()).orElse(null);
 
@@ -63,7 +62,7 @@ public class CompraService {
 			detalle.setIdCompra(compra.getIdCompra());
 			detalle.setIdProducto(p.getIdProducto());
 			detalle.setCantidad(item.getValue());
-			detalle.setPrecioUnitario(p.getPrecio()); // el precio de hoy
+			detalle.setPrecioUnitario(p.getPrecio()); 
 			detalleCompraRepository.save(detalle);
 
 			p.setStock(p.getStock() - item.getValue());
@@ -73,7 +72,7 @@ public class CompraService {
 		return compra;
 	}
 
-	// El administrador aprueba una compra pendiente
+	// Aprobación Admin
 	@Transactional
 	public void aprobar(Long idCompra) {
 		Compra compra = compraRepository.findById(idCompra).orElse(null);
@@ -87,7 +86,7 @@ public class CompraService {
 		compraRepository.save(compra);
 	}
 
-	// El administrador rechaza una compra pendiente: el stock vuelve a la tienda
+	// Admin rechaza 
 	@Transactional
 	public void rechazar(Long idCompra) {
 		Compra compra = compraRepository.findById(idCompra).orElse(null);
@@ -100,7 +99,7 @@ public class CompraService {
 		compra.setEstado("rechazada");
 		compraRepository.save(compra);
 
-		// Devolvemos al stock lo que se había descontado
+		// Devolución a la tienda
 		for (DetalleCompra d : detalleCompraRepository.findByIdCompra(idCompra)) {
 			Producto p = productoRepository.findById(d.getIdProducto()).orElse(null);
 			if (p != null) {

@@ -8,7 +8,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Representa la tabla "detalle_compra"
 @Entity
 @Table(name = "detalle_compra")
 public class DetalleCompra {

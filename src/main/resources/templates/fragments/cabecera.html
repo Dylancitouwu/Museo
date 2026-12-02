@@ -11,12 +11,10 @@
             <a th:href="@{/obras}">Obras</a>
             <a th:href="@{/tienda}">Tienda</a>
 
-            <!-- Carrito siempre visible para visitantes y clientes con contador en vivo -->
             <a th:if="${session.rol == null or session.rol == 'cliente'}" th:href="@{/carrito}" class="enlace-carrito-nav">
                 Carrito <span class="contador-carrito" th:if="${cantidadCarrito != null and cantidadCarrito > 0}" th:text="${cantidadCarrito}">0</span>
             </a>
 
-            <!-- Si NO ha iniciado sesión -->
             <span th:if="${session.rol == null}">
                 <a th:href="@{/login}">Iniciar sesión</a>
                 <a th:href="@{/registro}">Registrarse</a>

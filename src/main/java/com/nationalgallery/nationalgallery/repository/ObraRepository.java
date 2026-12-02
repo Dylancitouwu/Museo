@@ -10,7 +10,6 @@ public interface ObraRepository extends JpaRepository<Obra, Long> {
 
 	List<Obra> findAllByOrderByIdObraAsc();
 
-	// Busca por título o por artista (sin importar mayúsculas)
 	List<Obra> findByTituloContainingIgnoreCaseOrArtistaContainingIgnoreCase(String titulo, String artista);
 
 }

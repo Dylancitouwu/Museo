@@ -9,7 +9,6 @@ import com.nationalgallery.nationalgallery.repository.BitacoraRepository;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-// Guarda una fila en la bitácora: fecha y hora, acción, IP del cliente y usuario
 @Service
 public class BitacoraService {
 
@@ -23,7 +22,7 @@ public class BitacoraService {
 		Bitacora b = new Bitacora();
 		b.setFechaHora(LocalDateTime.now());
 		b.setAccion(accion);
-		b.setIp(request.getRemoteAddr()); // IP de quien hizo la petición
+		b.setIp(request.getRemoteAddr()); // ID de quien hizo la petición
 		b.setIdUsuario(idUsuario);
 		bitacoraRepository.save(b);
 	}

@@ -51,7 +51,7 @@ public class ClienteController {
 		return "cliente".equals(session.getAttribute("rol"));
 	}
 
-	// Mi cuenta: cambio de contraseña + histórico de compras
+	// Cambio de contraseña 
 	@GetMapping("/cliente")
 	public String miCuenta(HttpSession session, Model model) {
 		if (!esCliente(session)) {
@@ -60,7 +60,7 @@ public class ClienteController {
 		Long idUsuario = (Long) session.getAttribute("idUsuario");
 		DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-		// Convertimos cada compra en una "vista" fácil de mostrar
+		// Visualización de compras del cliente
 		List<CompraVista> compras = new ArrayList<>();
 		for (Compra c : compraRepository.findByIdUsuarioOrderByFechaDesc(idUsuario)) {
 			CompraVista v = new CompraVista();

@@ -8,7 +8,6 @@ import com.nationalgallery.nationalgallery.model.DetalleCompra;
 
 public interface DetalleCompraRepository extends JpaRepository<DetalleCompra, Long> {
 
-	// Los productos de una compra
 	List<DetalleCompra> findByIdCompra(Long idCompra);
 
 }

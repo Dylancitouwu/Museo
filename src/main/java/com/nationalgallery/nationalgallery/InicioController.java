@@ -27,7 +27,7 @@ public class InicioController {
 		this.historiaRepository = historiaRepository;
 	}
 
-	// Página principal con obras destacadas e hitos históricos reales
+	// Página principal
 	@GetMapping("/")
 	public String inicio(Model model) {
 		List<Obra> todasObras = obraRepository.findAllByOrderByIdObraAsc();
@@ -41,11 +41,13 @@ public class InicioController {
 		return "index";
 	}
 
-	// Página de prueba: muestra cuántos usuarios hay en la base de datos
-	@GetMapping("/prueba-bd")
+	/**
+	 Muestra cuantos usuarios en base de datos
+	 * @GetMapping("/prueba-bd")
 	@ResponseBody
 	public String pruebaBd() {
 		return "Usuarios en la base de datos: " + usuarioRepository.count();
 	}
+	**/
 
 }

@@ -9,19 +9,18 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Esta clase representa la tabla "bitacora"
 @Entity
 @Table(name = "bitacora")
 public class Bitacora {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long idBitacora; // columna id_bitacora
+	private Long idBitacora; 
 
-	private LocalDateTime fechaHora; // columna fecha_hora
+	private LocalDateTime fechaHora; 
 	private String accion;
 	private String ip;
-	private Long idUsuario; // columna id_usuario
+	private Long idUsuario; 
 
 	public Long getIdBitacora() {
 		return idBitacora;
@@ -63,7 +62,6 @@ public class Bitacora {
 		this.idUsuario = idUsuario;
 	}
 
-	// La fecha ya escrita bonita para mostrarla en la tabla (no es una columna)
 	public String getFechaHoraTexto() {
 		if (fechaHora == null) {
 			return "";

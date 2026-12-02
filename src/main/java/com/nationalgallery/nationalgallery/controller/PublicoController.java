@@ -29,14 +29,12 @@ public class PublicoController {
 		this.productoRepository = productoRepository;
 	}
 
-	// ---------- HISTORIA ----------
 	@GetMapping("/historia")
 	public String historia(Model model) {
 		model.addAttribute("historias", historiaRepository.findAllByOrderByAnioAsc());
 		return "historia";
 	}
 
-	// ---------- OBRAS ----------
 	@GetMapping("/obras")
 	public String obras(@RequestParam(value = "q", required = false) String q, Model model) {
 		List<Obra> lista;
@@ -60,7 +58,6 @@ public class PublicoController {
 		return "obra-detalle";
 	}
 
-	// ---------- TIENDA ----------
 	@GetMapping("/tienda")
 	public String tienda(@RequestParam(value = "tipo", required = false) String tipo, Model model) {
 		List<Producto> lista;

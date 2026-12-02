@@ -33,7 +33,7 @@ public class RegistroController {
 		return "registro";
 	}
 
-	// Recibe los datos del formulario
+	// Recibe datos formulario
 	@PostMapping("/registro")
 	public String registrar(@RequestParam("nombre") String nombre,
 			@RequestParam("correo") String correo,
@@ -41,11 +41,10 @@ public class RegistroController {
 			@RequestParam("confirmar") String confirmar,
 			HttpServletRequest request, Model model) {
 
-		// Devolvemos lo escrito para que no tenga que volver a escribirlo si hay error
 		model.addAttribute("nombre", nombre);
 		model.addAttribute("correo", correo);
 
-		// Validaciones en el servidor
+		// Validaciones
 		if (nombre.isBlank()) {
 			model.addAttribute("error", "El nombre es obligatorio.");
 			return "registro";
@@ -54,7 +53,7 @@ public class RegistroController {
 			model.addAttribute("error", "El correo no tiene un formato válido.");
 			return "registro";
 		}
-		// Expresión regular: mínimo 8 caracteres
+		// Contraseña: mínimo 8 caracteres y debe coincidir con confirmar
 		if (!contrasena.matches("^.{8,}$")) {
 			model.addAttribute("error", "La contraseña debe tener mínimo 8 caracteres.");
 			return "registro";
@@ -68,7 +67,7 @@ public class RegistroController {
 			return "registro";
 		}
 
-		// Todo está bien: creamos el usuario como "cliente"
+		// Creamos el usuario y lo guardamos en la base de datos
 		Usuario u = new Usuario();
 		u.setNombre(nombre);
 		u.setCorreo(correo);
@@ -78,7 +77,7 @@ public class RegistroController {
 		u.setFechaRegistro(LocalDateTime.now());
 		usuarioRepository.save(u);
 
-		// Anotamos el registro en la bitácora
+		// Registramos en la bitácora
 		bitacoraService.registrar("Nuevo usuario registrado: " + correo, request, u.getIdUsuario());
 
 		model.addAttribute("exito", "Cuenta creada correctamente.");

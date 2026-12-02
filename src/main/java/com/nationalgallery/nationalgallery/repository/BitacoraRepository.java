@@ -8,7 +8,6 @@ import com.nationalgallery.nationalgallery.model.Bitacora;
 
 public interface BitacoraRepository extends JpaRepository<Bitacora, Long> {
 
-	// Todos los registros, del más nuevo al más antiguo
 	List<Bitacora> findAllByOrderByFechaHoraDesc();
 
 }

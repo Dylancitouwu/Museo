@@ -28,7 +28,7 @@ import com.nationalgallery.nationalgallery.service.CompraService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-// El administrador revisa y aprueba (o rechaza) las compras de los clientes
+// El admin revisa y aprueba o rechaza
 @Controller
 @RequestMapping("/admin/aprobaciones")
 public class AprobacionController {
@@ -51,13 +51,12 @@ public class AprobacionController {
 		this.bitacoraService = bitacoraService;
 	}
 
-	// Devuelve true si NO hay un administrador con sesión iniciada
+	// Verifica estado admin
 	private boolean noEsAdmin(HttpSession session) {
 		return !"administrador".equals(session.getAttribute("rol"));
 	}
 
-	// Lista de compras. Por defecto muestra las pendientes.
-	// /admin/aprobaciones?estado=aprobada | rechazada | todas
+	// Lista de compras, por defecto muestra las pendientes
 	@GetMapping
 	public String lista(@RequestParam(value = "estado", required = false) String estado,
 			HttpSession session, Model model) {
@@ -117,7 +116,7 @@ public class AprobacionController {
 		return "redirect:/admin/aprobaciones";
 	}
 
-	// Rechazar (el stock vuelve a la tienda)
+	// Rechazar stock vuelve a la tienda
 	@PostMapping("/rechazar/{id}")
 	public String rechazar(@PathVariable("id") Long id, HttpServletRequest request, HttpSession session,
 			RedirectAttributes ra) {

@@ -19,7 +19,6 @@ import com.nationalgallery.nationalgallery.service.BitacoraService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-// Todas las direcciones de este controlador empiezan con /admin
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -36,12 +35,12 @@ public class AdminController {
 		this.bitacoraService = bitacoraService;
 	}
 
-	// Devuelve true si NO hay un administrador con sesión iniciada
+	// Verifica estado admin
 	private boolean noEsAdmin(HttpSession session) {
 		return !"administrador".equals(session.getAttribute("rol"));
 	}
 
-	// /admin lleva directo a la lista de usuarios
+	// /admin redirecciona a index
 	@GetMapping
 	public String inicio(HttpSession session) {
 		if (noEsAdmin(session)) {

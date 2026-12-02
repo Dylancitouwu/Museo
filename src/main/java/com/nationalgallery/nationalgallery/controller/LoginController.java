@@ -44,7 +44,7 @@ public class LoginController {
 
 		Usuario u = usuarioRepository.findByCorreo(correo);
 
-		// 1. ¿Existe el usuario y la contraseña es correcta?
+		// Usuario no existe o contraseña incorrecta
 		if (u == null || !encoder.matches(contrasena, u.getContrasena())) {
 			bitacoraService.registrar("Intento de inicio de sesión fallido: " + correo, request, null);
 			model.addAttribute("error", "Correo o contraseña incorrectos.");
@@ -52,7 +52,7 @@ public class LoginController {
 			return "login";
 		}
 
-		// 2. ¿Está bloqueado? (bloqueado = true no puede entrar)
+		// Bloqueo de usuario
 		if (Boolean.TRUE.equals(u.getBloqueado())) {
 			bitacoraService.registrar("Intento de inicio de sesión de usuario bloqueado: " + correo, request, u.getIdUsuario());
 			model.addAttribute("error", "Tu usuario está bloqueado. Comunícate con el administrador.");
@@ -60,13 +60,13 @@ public class LoginController {
 			return "login";
 		}
 
-		// 3. Todo bien: guardamos los datos en la sesión (conservando cualquier ítem previo del carrito)
+		// Guardamos los datos del usuario en la sesión
 		session.setAttribute("idUsuario", u.getIdUsuario());
 		session.setAttribute("nombre", u.getNombre());
 		session.setAttribute("rol", u.getRol());
 		bitacoraService.registrar("Inicio de sesión: " + correo, request, u.getIdUsuario());
 
-		// 4. Cada rol va a su propia pantalla (y si el cliente ya tenía ítems en el carrito, vuelve al carrito)
+		// Redirigimos según el rol del usuario
 		if (u.getRol().equals("administrador")) {
 			return "redirect:/admin";
 		}

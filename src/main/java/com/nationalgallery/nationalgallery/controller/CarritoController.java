@@ -49,7 +49,7 @@ public class CarritoController {
 		return "administrador".equals(rol) || "empleado".equals(rol);
 	}
 
-	// El carrito se guarda en la sesión: un mapa de "id del producto" -> "cantidad"
+	// El carrito se guarda 
 	@SuppressWarnings("unchecked")
 	private Map<Long, Integer> obtenerCarrito(HttpSession session) {
 		Map<Long, Integer> carrito = (Map<Long, Integer>) session.getAttribute("carrito");
@@ -70,7 +70,7 @@ public class CarritoController {
 		return n;
 	}
 
-	// Agregar un producto al carrito (funciona tanto desde Tienda como desde Detalle, con o sin sesión previa)
+	// Agrega un producto al carrito
 	@PostMapping("/carrito/agregar")
 	public String agregar(@RequestParam("idProducto") Long idProducto,
 			@RequestParam(value = "cantidad", defaultValue = "1") Integer cantidad,
@@ -115,7 +115,7 @@ public class CarritoController {
 		return "redirect:/carrito";
 	}
 
-	// Ver la lista completa de ítems agregados al carrito
+	// Ver la lista de ítems agregados al carrito
 	@GetMapping("/carrito")
 	public String verCarrito(HttpSession session, Model model) {
 		List<LineaCarrito> lineas = new ArrayList<>();
@@ -150,7 +150,7 @@ public class CarritoController {
 		return "carrito";
 	}
 
-	// Actualizar la cantidad (+ / -) de un ítem directamente en la lista del carrito
+	// Actualizar cantidad de un ítem en la lista del carrito
 	@PostMapping("/carrito/actualizar")
 	public String actualizarCantidad(@RequestParam("idProducto") Long idProducto,
 			@RequestParam("cantidad") Integer cantidad,
@@ -180,7 +180,7 @@ public class CarritoController {
 		return "redirect:/carrito";
 	}
 
-	// Quitar un producto del carrito
+	// Quitar producto del carrito
 	@PostMapping("/carrito/quitar/{id}")
 	public String quitar(@PathVariable("id") Long id, HttpSession session, RedirectAttributes ra) {
 		obtenerCarrito(session).remove(id);
@@ -188,7 +188,7 @@ public class CarritoController {
 		return "redirect:/carrito";
 	}
 
-	// Vaciar toda la lista del carrito
+	// Vaciar la lista del carrito
 	@PostMapping("/carrito/vaciar")
 	public String vaciar(HttpSession session, RedirectAttributes ra) {
 		obtenerCarrito(session).clear();
@@ -196,7 +196,7 @@ public class CarritoController {
 		return "redirect:/carrito";
 	}
 
-	// Enviar la lista del carrito a aprobación del administrador
+	// Enviar lista a aprobación del admin
 	@PostMapping("/carrito/comprar")
 	public String comprar(@RequestParam(value = "fechaVisita", required = false) String fechaVisita,
 			HttpServletRequest request, HttpSession session, RedirectAttributes ra) {
@@ -216,7 +216,7 @@ public class CarritoController {
 			return "redirect:/carrito";
 		}
 
-		// ¿Hay entradas en el carrito? Entonces validamos la fecha de visita
+		// Verificar si hay entradas en el carrito y validar la fecha de visita
 		boolean hayEntradas = false;
 		for (Long idProducto : carrito.keySet()) {
 			Producto p = productoRepository.findById(idProducto).orElse(null);

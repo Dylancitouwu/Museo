@@ -2,7 +2,6 @@ package com.nationalgallery.nationalgallery.model;
 
 import java.math.BigDecimal;
 
-// Una fila del carrito: producto, cantidad y subtotal (no es una tabla)
 public class LineaCarrito {
 
 	private Producto producto;

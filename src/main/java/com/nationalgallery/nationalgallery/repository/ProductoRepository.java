@@ -10,7 +10,6 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
 	List<Producto> findAllByOrderByIdProductoAsc();
 
-	// Productos de un tipo (entrada, libro, postal o recuerdo)
 	List<Producto> findByTipoOrderByIdProductoAsc(String tipo);
 
 }

@@ -6,7 +6,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Representa la tabla "historia"
 @Entity
 @Table(name = "historia")
 public class Historia {

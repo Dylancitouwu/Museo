@@ -1,7 +1,0 @@
-Pon aquí las imágenes (jpg). Los nombres deben ser iguales a los de la base de datos:
-
-Obras:      girasoles.jpg, temerario.jpg, carro_heno.jpg, embajadores.jpg, venus_espejo.jpg, banistas.jpg
-Historia:   fundacion.jpg, edificio.jpg
-Productos:  entrada_general.jpg, entrada_estudiante.jpg, guia.jpg, postal_girasoles.jpg, taza.jpg, bolsa.jpg
-
-Si falta alguna, la página funciona igual y se ve una caja gris con el texto alternativo.

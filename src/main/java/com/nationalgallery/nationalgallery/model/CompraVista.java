@@ -4,13 +4,12 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-// Una compra lista para mostrarla en una tabla (no es una tabla de la base de datos)
 public class CompraVista {
 
 	private Long idCompra;
 	private String fecha;
 	private String fechaVisita;
-	private String cliente; // nombre del cliente (lo usa el Empleado)
+	private String cliente; 
 	private BigDecimal total;
 	private String estado;
 	private List<String> lineas = new ArrayList<>(); // ej: "2 x Entrada general"

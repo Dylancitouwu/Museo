@@ -8,7 +8,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Representa la tabla "productos"
 @Entity
 @Table(name = "productos")
 public class Producto {
@@ -18,7 +17,7 @@ public class Producto {
 	private Long idProducto;
 
 	private String nombre;
-	private String tipo; // entrada, libro, postal o recuerdo
+	private String tipo; 
 	private String descripcion;
 	private BigDecimal precio;
 	private Integer stock;

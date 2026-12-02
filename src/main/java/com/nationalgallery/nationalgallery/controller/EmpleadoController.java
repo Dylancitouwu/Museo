@@ -34,8 +34,8 @@ import com.nationalgallery.nationalgallery.service.BitacoraService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-// Perfil Empleado: administra obras, historia y productos, y ve las compras de todos los clientes.
-// Todas las direcciones empiezan con /empleado
+// Perfil empleado: administra obras, historia y productos, y ve las compras de todos los clientes.
+
 @Controller
 @RequestMapping("/empleado")
 public class EmpleadoController {
@@ -60,8 +60,6 @@ public class EmpleadoController {
 		this.usuarioRepository = usuarioRepository;
 		this.bitacoraService = bitacoraService;
 	}
-
-	// ---------- Ayudas ----------
 
 	// Devuelve true si NO hay un empleado con sesión iniciada
 	private boolean noEsEmpleado(HttpSession session) {
@@ -99,9 +97,7 @@ public class EmpleadoController {
 		return "redirect:/empleado/obras";
 	}
 
-	// =====================================================
-	// OBRAS
-	// =====================================================
+	//Obras
 
 	@GetMapping("/obras")
 	public String obras(HttpSession session, Model model) {

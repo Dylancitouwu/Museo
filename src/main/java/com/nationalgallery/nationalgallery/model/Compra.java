@@ -10,7 +10,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Representa la tabla "compras"
 @Entity
 @Table(name = "compras")
 public class Compra {
@@ -21,9 +20,9 @@ public class Compra {
 
 	private Long idUsuario;
 	private LocalDateTime fecha;
-	private LocalDate fechaVisita; // solo si la compra tiene entradas
+	private LocalDate fechaVisita; 
 	private BigDecimal total;
-	private String estado; // pendiente, aprobada o rechazada
+	private String estado; 
 
 	public Long getIdCompra() {
 		return idCompra;
