@@ -66,7 +66,6 @@ public class LoginController {
 		session.setAttribute("rol", u.getRol());
 		bitacoraService.registrar("Inicio de sesión: " + correo, request, u.getIdUsuario());
 
-		// Redirigimos según el rol del usuario
 		if (u.getRol().equals("administrador")) {
 			return "redirect:/admin";
 		}

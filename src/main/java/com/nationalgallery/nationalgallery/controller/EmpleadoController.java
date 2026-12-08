@@ -61,7 +61,7 @@ public class EmpleadoController {
 		this.bitacoraService = bitacoraService;
 	}
 
-	// Devuelve true si NO hay un empleado con sesión iniciada
+	// Verifica estado empleado
 	private boolean noEsEmpleado(HttpSession session) {
 		return !"empleado".equals(session.getAttribute("rol"));
 	}
@@ -79,7 +79,6 @@ public class EmpleadoController {
 		return texto.trim();
 	}
 
-	// Convierte "2026-11-20" en fecha; si está vacío o mal escrito devuelve null
 	private LocalDate leerFecha(String texto) {
 		try {
 			return LocalDate.parse(texto);

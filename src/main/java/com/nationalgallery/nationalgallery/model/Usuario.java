@@ -8,21 +8,20 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// Esta clase representa la tabla "usuarios" de la base de datos
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long idUsuario; // columna id_usuario
+	private Long idUsuario; 
 
 	private String nombre;
 	private String correo;
 	private String contrasena;
 	private String rol;
 	private Boolean bloqueado;
-	private LocalDateTime fechaRegistro; // columna fecha_registro
+	private LocalDateTime fechaRegistro; 
 
 	public Long getIdUsuario() {
 		return idUsuario;

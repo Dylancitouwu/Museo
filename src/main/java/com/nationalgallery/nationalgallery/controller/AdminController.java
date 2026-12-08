@@ -40,7 +40,7 @@ public class AdminController {
 		return !"administrador".equals(session.getAttribute("rol"));
 	}
 
-	// /admin redirecciona a index
+	// /admin redirecciona a usuarios
 	@GetMapping
 	public String inicio(HttpSession session) {
 		if (noEsAdmin(session)) {
